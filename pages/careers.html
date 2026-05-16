@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAMYEZ Admin - Careers</title>
+    <link rel="icon" href="../assets/images/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/CSS/style.css">
+    <style>
+        .careers-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+        @media (max-width: 1100px) { .careers-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 768px)  { .careers-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 480px)  { .careers-grid { grid-template-columns: 1fr; }
+            gap: 16px;
+            margin-top: 18px;
+        }
+        .career-card {
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid #e8e8e8;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .career-card:hover {
+            box-shadow: 0 6px 24px rgba(0,0,0,0.10);
+            transform: translateY(-2px);
+        }
+        .career-card-img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            display: block;
+            background: #0B6BA0;
+        }
+        .career-card-img-placeholder {
+            width: 100%;
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            color: #fff;
+        }
+        .career-card-body {
+            padding: 12px 14px 14px;
+        }
+        .career-card-name {
+            font-weight: 700;
+            font-size: 13px;
+            color: #1A1A1A;
+            margin-bottom: 8px;
+        }
+        .career-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 11px;
+            color: #999;
+        }
+        .career-card-meta span { display: flex; align-items: center; gap: 4px; }
+        .career-card-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .career-act {
+            font-size: 11px;
+            font-weight: 600;
+            color: #0B6BA0;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .career-act:hover { text-decoration: underline; }
+        .career-act-red { color: #e74c3c; }
+        .careers-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+        .careers-search-bar {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .status-dot {
+            width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px;
+        }
+        .status-active { background: #27ae60; }
+        .status-frozen { background: #e74c3c; }
+    </style>
+</head>
+<body class="adm-body">
+    <header class="adm-topnav">
+        <div class="adm-topnav-inner">
+            <a href="../index.html" class="adm-topnav-logo">
+                <img src="../assets/images/logo.png" alt="TAMYEZ">
+                
+            </a>
+            <nav class="adm-topnav-links" style="justify-content:flex-end">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="users.html">Users</a>
+                <a href="careers.html" class="active">Careers</a>
+                <a href="roadmaps.html">Roadmaps</a>
+                <a href="quizzes.html">Quizzes</a>
+                <a href="notifications.html">Notifications</a>
+            </nav>
+            <img src="../assets/images/profile.png" class="adm-topnav-avatar" alt="Admin" onclick="window.location.href='admin-profile.html'" style="cursor:pointer">
+        </div>
+    </header>
+
+    <div class="adm-layout">
+        <aside class="adm-sidebar">
+            <div class="adm-sidebar-brand">TAMYEZ Admin</div>
+            <nav class="adm-sidebar-nav">
+                <a href="dashboard.html"><i class="bi bi-house-door"></i>Dashboard</a>
+                <a href="users.html"><i class="bi bi-people"></i>Users</a>
+                <a href="careers.html" class="adm-nav-active"><i class="bi bi-briefcase"></i>Careers</a>
+                <a href="quizzes.html"><i class="bi bi-patch-question"></i>Quizzes</a>
+                <a href="notifications.html"><i class="bi bi-bell"></i>Notifications</a>
+                <a href="settings.html"><i class="bi bi-gear"></i>Settings</a>
+            </nav>
+        <div class="adm-signout-wrap">
+            <a href="../index.html" class="adm-signout-link">
+                <i class="bi bi-box-arrow-right"></i>Sign Out
+            </a>
+        </div>
+        </aside>
+
+        <main class="adm-main">
+            <div class="careers-header">
+                <h1 class="adm-page-title" style="margin-bottom:0">Careers</h1>
+                <div class="careers-search-bar">
+                    <input class="adm-search" id="careerSearch" placeholder="Search users..." oninput="filterCareers()" style="width:200px">
+                    <select class="adm-select" id="statusFilter" onchange="filterCareers()">
+                        <option value="">Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Frozen">Frozen</option>
+                    </select>
+                    <a href="career-detail.html" class="adm-btn-add"><i class="bi bi-plus-lg me-1"></i>Add New Path</a>
+                </div>
+            </div>
+
+            <div class="careers-grid" id="careersGrid"></div>
+
+            <div class="adm-pagination" id="careersPagination" style="margin-top:20px"></div>
+        </main>
+    </div>
+
+    <!-- Delete Modal -->
+    <div class="adm-modal-overlay" id="delCarM">
+        <div class="adm-modal">
+            <h3>Delete Career</h3>
+            <p style="color:#666;font-size:13px;margin-bottom:16px">Delete this career path? This cannot be undone.</p>
+            <div class="adm-modal-btns">
+                <button class="adm-btn-cancel" onclick="admCloseModal('delCarM')">Cancel</button>
+                <button class="adm-btn-confirm adm-btn-danger" onclick="deleteCareer()">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../assets/JS/script.js"></script>
+    <script>
+    const CAREERS_PER_PAGE = 6;
+    let careersPage = 1;
+    let deleteIndex = null;
+
+    // Career color themes (for cards without distinct images)
+    const cardColors = [
+        {bg:'#0B6BA0', text:'DATA\nSCIENCE'},
+        {bg:'#1a3a5c', text:'SOFTWARE\nENGINEERING'},
+        {bg:'#2c7a4b', text:'PRODUCT\nMANAGEMENT'},
+        {bg:'#5c3a7a', text:'UX/UI\nDESIGN'},
+        {bg:'#7a3a2c', text:'MARKETING'},
+        {bg:'#2c5c7a', text:'SALES'},
+        {bg:'#4a7a2c', text:'FINANCE'},
+        {bg:'#7a5c2c', text:'LEGAL'},
+    ];
+
+    // Career images map
+    const careerImages = {
+        'Data Science':        '../assets/images/careers data science.png',
+        'Software Engineering':'../assets/images/careers software.png',
+        'Product Management':  '../assets/images/careers product management.png',
+        'UX/UI Design':        '../assets/images/careers UxUI.png',
+        'Marketing':           '../assets/images/careersMarketing.png',
+        'Sales':               '../assets/images/careers sales.png',
+        'Finance':             '../assets/images/careers data science.png',
+        'Legal':               '../assets/images/careers software.png',
+    };
+
+    let allCareers = [
+        {name:'Data Science',        steps:12, users:250, status:'Active'},
+        {name:'Software Engineering',steps:15, users:300, status:'Active'},
+        {name:'Product Management',  steps:10, users:180, status:'Active'},
+        {name:'UX/UI Design',        steps:8,  users:150, status:'Active'},
+        {name:'Marketing',           steps:14, users:200, status:'Frozen'},
+        {name:'Sales',               steps:11, users:220, status:'Active'},
+        {name:'Finance',             steps:9,  users:160, status:'Active'},
+        {name:'Legal',               steps:7,  users:90,  status:'Frozen'},
+    ];
+    let filteredCareers = [...allCareers];
+
+    function renderCareers() {
+        const start = (careersPage-1)*CAREERS_PER_PAGE;
+        const page  = filteredCareers.slice(start, start+CAREERS_PER_PAGE);
+        const grid  = document.getElementById('careersGrid');
+
+        if (!page.length) {
+            grid.innerHTML = '<p style="color:#999;grid-column:1/-1;text-align:center;padding:30px">No careers found.</p>';
+            return;
+        }
+
+        grid.innerHTML = page.map((c, i) => {
+            const gi = start + i;
+            const imgSrc = careerImages[c.name] || '';
+            const color  = cardColors[gi % cardColors.length];
+            const imgHtml = imgSrc
+                ? `<img src="${imgSrc}" class="career-card-img" alt="${c.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+                : '';
+            const placeholderDisplay = imgSrc ? 'none' : 'flex';
+            const lines = (color.text || c.name).split('\n');
+            const statusDot = c.status === 'Active'
+                ? '<span class="status-dot status-active"></span>'
+                : '<span class="status-dot status-frozen"></span>';
+
+            return `<div class="career-card" onclick="window.location.href='career-detail.html?name=${encodeURIComponent(c.name)}'" style="cursor:pointer;">
+                ${imgHtml}
+                <div class="career-card-img-placeholder" style="background:${color.bg};display:${placeholderDisplay}">
+                    ${lines.map(l=>`<span>${l}</span>`).join('')}
+                </div>
+                <div class="career-card-body">
+                    <div class="career-card-name">${c.name}</div>
+                    <div class="career-card-meta">
+                        <span><i class="bi bi-list-check"></i>${c.steps} steps</span>
+                        <span><i class="bi bi-people"></i>${c.users} users</span>
+                    </div>
+                    <div class="career-card-meta" style="margin-top:6px">
+                        ${statusDot}<span style="font-size:11px;color:${c.status==='Active'?'#27ae60':'#e74c3c'};font-weight:600">${c.status}</span>
+                    </div>
+                    <div class="career-card-actions">
+                        <a href="career-detail.html?name=${encodeURIComponent(c.name)}" class="career-act">View</a>
+                        <span style="color:#ddd">|</span>
+                        <a href="career-detail.html?name=${encodeURIComponent(c.name)}&edit=1" class="career-act">Edit</a>
+                        <span style="color:#ddd">|</span>
+                        <span class="career-act career-act-red" onclick="openDelCareer(${gi})">Delete</span>
+                    </div>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function renderCareersPagination() {
+        const total = Math.ceil(filteredCareers.length / CAREERS_PER_PAGE);
+        const pg = document.getElementById('careersPagination');
+        pg.innerHTML = '';
+        pg.style.justifyContent = 'center';
+
+        const prev = document.createElement('div');
+        prev.className = 'adm-pg-btn';
+        prev.innerHTML = '<i class="bi bi-chevron-left"></i>';
+        prev.style.opacity = careersPage === 1 ? '0.4' : '1';
+        prev.onclick = () => { if (careersPage > 1) { careersPage--; renderCareers(); renderCareersPagination(); } };
+        pg.appendChild(prev);
+
+        for (let i = 1; i <= total; i++) {
+            const btn = document.createElement('div');
+            btn.className = 'adm-pg-btn' + (i === careersPage ? ' active' : '');
+            btn.textContent = i;
+            btn.onclick = () => { careersPage = i; renderCareers(); renderCareersPagination(); };
+            pg.appendChild(btn);
+        }
+
+        const next = document.createElement('div');
+        next.className = 'adm-pg-btn';
+        next.innerHTML = '<i class="bi bi-chevron-right"></i>';
+        next.style.opacity = careersPage === total ? '0.4' : '1';
+        next.onclick = () => { if (careersPage < total) { careersPage++; renderCareers(); renderCareersPagination(); } };
+        pg.appendChild(next);
+    }
+
+    function filterCareers() {
+        const q = document.getElementById('careerSearch').value.toLowerCase();
+        const s = document.getElementById('statusFilter').value;
+        filteredCareers = allCareers.filter(c =>
+            (!q || c.name.toLowerCase().includes(q)) &&
+            (!s || c.status === s)
+        );
+        careersPage = 1;
+        renderCareers();
+        renderCareersPagination();
+    }
+
+    function openDelCareer(gi) {
+        deleteIndex = gi;
+        admShowModal('delCarM');
+    }
+
+    function deleteCareer() {
+        if (deleteIndex === null) return;
+        const u = allCareers[filteredCareers[deleteIndex] ? filteredCareers[deleteIndex].name : ''];
+        const name = filteredCareers[deleteIndex]?.name;
+        const ai = allCareers.findIndex(c => c.name === name);
+        if (ai !== -1) allCareers.splice(ai, 1);
+        filteredCareers.splice(deleteIndex, 1);
+        deleteIndex = null;
+        admCloseModal('delCarM');
+        if ((careersPage-1)*CAREERS_PER_PAGE >= filteredCareers.length && careersPage > 1) careersPage--;
+        renderCareers();
+        renderCareersPagination();
+    }
+
+    renderCareers();
+    renderCareersPagination();
+    </script>
+</body>
+</html>

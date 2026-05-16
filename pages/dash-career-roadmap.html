@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAMYEZ Admin - Career Roadmap</title>
+    <link rel="icon" href="../assets/images/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/CSS/style.css">
+</head>
+<body class="adm-body">
+
+    <header class="adm-topnav">
+        <div class="adm-topnav-inner">
+            <a href="../index.html" class="adm-topnav-logo">
+                <img src="../assets/images/logo.png" alt="TAMYEZ">
+                
+            </a>
+            <nav class="adm-topnav-links" style="justify-content:flex-end">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="users.html">Users</a>
+                <a href="careers.html">Careers</a>
+                <a href="roadmaps.html" class="active">Roadmaps</a>
+                <a href="quizzes.html">Quizzes</a>
+                <a href="notifications.html">Notifications</a>
+            </nav>
+            <img src="../assets/images/profile.png" class="adm-topnav-avatar" alt="Admin"
+                 onclick="window.location.href='admin-profile.html'" style="cursor:pointer">
+        </div>
+    </header>
+
+    <div class="adm-layout">
+        <aside class="adm-sidebar">
+            <div class="adm-sidebar-brand">TAMYEZ Admin</div>
+            <nav class="adm-sidebar-nav">
+                <a href="dashboard.html"><i class="bi bi-house-door"></i>Dashboard</a>
+                <a href="users.html"><i class="bi bi-people"></i>Users</a>
+                <a href="careers.html"><i class="bi bi-briefcase"></i>Careers</a>
+                <a href="roadmaps.html" class="adm-nav-active"><i class="bi bi-map"></i>Roadmaps</a>
+                <a href="quizzes.html"><i class="bi bi-patch-question"></i>Quizzes</a>
+                <a href="notifications.html"><i class="bi bi-bell"></i>Notifications</a>
+                <a href="settings.html"><i class="bi bi-gear"></i>Settings</a>
+            </nav>
+        <div class="adm-signout-wrap">
+            <a href="../index.html" class="adm-signout-link">
+                <i class="bi bi-box-arrow-right"></i>Sign Out
+            </a>
+        </div>
+        </aside>
+
+        <main class="adm-main">
+            <div style="margin-bottom:20px;">
+                <a href="roadmaps.html" style="display:inline-flex;align-items:center;gap:6px;color:#666;text-decoration:none;font-size:13px;font-weight:600;margin-bottom:6px;"><i class="bi bi-arrow-left"></i> Back to Roadmaps</a>
+                <h2 id="pageTitle" style="font-weight:800;font-size:20px;color:#1A1A1A;letter-spacing:-.3px;margin:0;">Career Roadmap</h2>
+                <p id="pageSubtitle" style="font-size:13px;color:#999;margin-top:2px;"></p>
+            </div>
+
+            <!-- Overall Progress Card -->
+            <div class="cr-progress-card">
+                <div class="cr-progress-header">
+                    <span class="cr-progress-title">Overall Progress</span>
+                    <span class="cr-progress-pct">20%</span>
+                </div>
+                <div class="cr-progress-bar-track">
+                    <div class="cr-progress-bar-fill" style="width:20%"></div>
+                </div>
+            </div>
+
+            <!-- Steps List — dynamic per career -->
+            <div class="cr-steps-list" id="stepsList"></div>
+        </main>
+    </div>
+
+    <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../assets/JS/script.js"></script>
+    <script>
+    const params     = new URLSearchParams(window.location.search);
+    const roadmapName = params.get('name') || 'Software Engineering';
+
+    document.getElementById('pageTitle').textContent    = roadmapName + ' Roadmap';
+    document.getElementById('pageSubtitle').textContent = roadmapName + ' Career Path';
+    document.title = 'TAMYEZ Admin - ' + roadmapName + ' Roadmap';
+
+    const stepData = {
+        'Software Engineering': [
+            { name:'Foundational Skills',          status:'completed' },
+            { name:'Industry Knowledge',            status:'inprogress' },
+            { name:'Advanced Techniques',           status:'upcoming' },
+            { name:'Project & Portfolio Building',  status:'upcoming' },
+            { name:'Career Preparation',            status:'upcoming' },
+        ],
+        'Data Science': [
+            { name:'Introduction to Data Analysis', status:'completed' },
+            { name:'Data Visualization Techniques', status:'inprogress' },
+            { name:'Machine Learning Fundamentals', status:'upcoming' },
+            { name:'Data Wrangling and Cleaning',   status:'upcoming' },
+            { name:'Advanced Data Science Topics',  status:'upcoming' },
+        ],
+    };
+
+    const steps = stepData[roadmapName] || [
+        { name:'Step 1 — ' + roadmapName, status:'completed' },
+        { name:'Step 2 — Advanced',        status:'inprogress' },
+        { name:'Step 3 — Expert',           status:'upcoming' },
+        { name:'Step 4 — Portfolio',        status:'upcoming' },
+        { name:'Step 5 — Career Ready',     status:'upcoming' },
+    ];
+
+    const stepPageMap = { 1:'dash-step-details-1.html', 2:'dash-step-details-2.html', 3:'dash-step-details-3.html', 4:'dash-step-details-4.html', 5:'dash-step-details-5.html' };
+
+    const list = document.getElementById('stepsList');
+    list.innerHTML = steps.map((step, i) => {
+        const num  = i + 1;
+        const href = `dash-step-details-${num}.html?name=${encodeURIComponent(roadmapName)}&step=${num}`;
+        const isLast = i === steps.length - 1;
+
+        let circleClass, badgeClass, badgeText, icon;
+        if (step.status === 'completed')   { circleClass='cr-circle-done';       badgeClass='cr-badge-done';       badgeText='Completed';   icon='<i class="bi bi-check-lg"></i>'; }
+        else if (step.status === 'inprogress') { circleClass='cr-circle-inprogress'; badgeClass='cr-badge-inprogress'; badgeText='In Progress'; icon='<i class="bi bi-hourglass-split"></i>'; }
+        else                               { circleClass='cr-circle-upcoming';    badgeClass='cr-badge-upcoming';    badgeText='Upcoming';     icon=num; }
+
+        const continueBtn = step.status === 'inprogress'
+            ? `<a href="${href}" class="cr-btn-continue">Continue</a>` : '';
+
+        return `
+        <a href="${href}" class="cr-step cr-step-${step.status} cr-step-link" style="text-decoration:none;">
+            <div class="cr-step-left">
+                <div class="cr-step-circle ${circleClass}">${icon}</div>
+                ${isLast ? '' : '<div class="cr-step-line"></div>'}
+            </div>
+            <div class="cr-step-content">
+                <div class="cr-step-meta">Step ${num}:</div>
+                <div class="cr-step-name">${step.name}</div>
+                <span class="cr-step-badge ${badgeClass}">${badgeText}</span>
+                ${continueBtn}
+            </div>
+        </a>`;
+    }).join('');
+    </script>
+</body>
+</html>

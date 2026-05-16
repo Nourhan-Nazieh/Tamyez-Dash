@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAMYEZ Admin - User Profile</title>
+    <link rel="icon" href="../assets/images/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/CSS/style.css">
+    <style>
+        .profile-page-wrap {
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 10px 0 40px;
+        }
+        .profile-title {
+            font-weight: 800;
+            font-size: 22px;
+            color: #1A1A1A;
+            margin-bottom: 4px;
+        }
+        .profile-subtitle {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 24px;
+        }
+        .profile-avatar-wrap {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .profile-avatar-wrap img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #e8e8e8;
+        }
+        .profile-name {
+            font-weight: 800;
+            font-size: 18px;
+            color: #1A1A1A;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .profile-email {
+            font-size: 13px;
+            color: #0B6BA0;
+            text-align: center;
+            font-weight: 500;
+        }
+        .profile-status-txt {
+            text-align: center;
+            font-size: 13px;
+            color: #999;
+            margin-top: 4px;
+        }
+        .profile-section {
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid #e8e8e8;
+            padding: 22px 24px;
+            margin-top: 18px;
+        }
+        .profile-section-title {
+            font-weight: 700;
+            font-size: 15px;
+            color: #1A1A1A;
+            margin-bottom: 18px;
+        }
+        .profile-info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        .profile-info-row:last-child { border-bottom: none; }
+        .profile-info-key {
+            font-size: 13px;
+            color: #999;
+            font-weight: 500;
+        }
+        .profile-info-val {
+            font-size: 13px;
+            color: #1A1A1A;
+            font-weight: 600;
+        }
+        .career-btn {
+            background: #0B6BA0;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-size: 13px;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.3;
+            min-width: 130px;
+            text-align: center;
+        }
+        .career-btn small {
+            font-size: 10px;
+            font-weight: 400;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+        .back-btn {
+            display: inline-block;
+            padding: 8px 20px;
+            border: 1.5px solid #e8e8e8;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #666;
+            text-decoration: none;
+            margin-top: 18px;
+        }
+        .back-btn:hover { color: #0B6BA0; border-color: #0B6BA0; }
+    </style>
+</head>
+<body class="adm-body">
+    <!-- Top Navbar -->
+    <header class="adm-topnav">
+        <div class="adm-topnav-inner">
+            <a href="../index.html" class="adm-topnav-logo">
+                <img src="../assets/images/logo.png" alt="TAMYEZ">
+                
+            </a>
+            <nav class="adm-topnav-links" style="justify-content:flex-end">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="users.html" class="active">Users</a>
+                <a href="careers.html">Careers</a>
+                <a href="roadmaps.html">Roadmaps</a>
+                <a href="quizzes.html">Quizzes</a>
+                <a href="notifications.html">Notifications</a>
+            </nav>
+            <img src="../assets/images/profile.png" class="adm-topnav-avatar" alt="Admin" onclick="window.location.href='admin-profile.html'" style="cursor:pointer">
+        </div>
+    </header>
+
+    <div class="adm-layout">
+        <aside class="adm-sidebar">
+            <div class="adm-sidebar-brand">TAMYEZ Admin</div>
+            <nav class="adm-sidebar-nav">
+                <a href="dashboard.html"><i class="bi bi-house-door"></i>Dashboard</a>
+                <a href="users.html" class="adm-nav-active"><i class="bi bi-people"></i>Users</a>
+                <a href="careers.html"><i class="bi bi-briefcase"></i>Careers</a>
+            <a href="roadmaps.html"><i class="bi bi-map"></i>Roadmaps</a>
+                <a href="quizzes.html"><i class="bi bi-patch-question"></i>Quizzes</a>
+                <a href="notifications.html"><i class="bi bi-bell"></i>Notifications</a>
+                <a href="settings.html"><i class="bi bi-gear"></i>Settings</a>
+            </nav>
+        <div class="adm-signout-wrap">
+            <a href="../index.html" class="adm-signout-link">
+                <i class="bi bi-box-arrow-right"></i>Sign Out
+            </a>
+        </div>
+        </aside>
+
+        <main class="adm-main">
+            <div class="profile-page-wrap">
+                <h1 class="profile-title">User Profile</h1>
+                <p class="profile-subtitle">Detailed view of user's profile and progress</p>
+
+                <!-- Profile Header Card -->
+                <div style="background:#fff;border-radius:14px;border:1px solid #e8e8e8;padding:22px 24px;margin-bottom:16px;display:flex;align-items:center;gap:18px;">
+                    <img id="profileAvatar" src="../assets/images/users1.png" alt="User Avatar"
+                         style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #e8e8e8;flex-shrink:0;">
+                    <div style="flex:1;">
+                        <div style="font-weight:800;font-size:18px;color:#1A1A1A;" id="profileName">Bassant Ali</div>
+                        <div style="font-size:13px;color:#0B6BA0;font-weight:500;margin-top:2px;" id="profileEmail">bassant.ali@email.com</div>
+                        <span id="profileStatusBadge" style="display:inline-block;margin-top:6px;padding:3px 12px;border-radius:100px;font-size:11px;font-weight:700;background:rgba(39,174,96,0.10);color:#27ae60;">Unfreezed</span>
+                    </div>
+                </div>
+
+                <!-- Account Information -->
+                <div class="profile-section">
+                    <div class="profile-section-title">Account Information</div>
+                    <div class="profile-info-row">
+                        <span class="profile-info-key">Role</span>
+                        <span class="profile-info-val" id="infoRole">User</span>
+                    </div>
+                    <div class="profile-info-row">
+                        <span class="profile-info-key">Registration Date</span>
+                        <span class="profile-info-val" id="infoDate">2023-08-01</span>
+                    </div>
+                </div>
+
+                <!-- Learning Path Overview -->
+                <div class="profile-section">
+                    <div class="profile-section-title">Learning Path Overview</div>
+                    <div class="profile-info-row">
+                        <span class="profile-info-key">Current Stage</span>
+                        <span class="profile-info-val">Stage 2</span>
+                    </div>
+                    <div class="profile-info-row">
+                        <span class="profile-info-key">Completed Courses</span>
+                        <span class="profile-info-val">5</span>
+                    </div>
+                    <div class="profile-info-row" style="margin-top:4px;padding-top:8px;">
+                        <span class="profile-info-key">Current Career</span>
+                        <span class="profile-info-val" id="infoCareer">Graphic Design</span>
+                    </div>
+                    <!-- Career image -->
+                    <div style="margin-top:14px;border-radius:10px;overflow:hidden;border:1px solid #f0f0f0;">
+                        <img id="careerImg" src="../assets/images/view profile2.png" alt="Career"
+                             style="width:100%;max-height:160px;object-fit:cover;display:block;">
+                    </div>
+                    <div style="margin-top:10px;text-align:right;">
+                        <button class="career-btn" id="careerBtn" style="display:inline-flex;flex-direction:row;gap:6px;align-items:center;min-width:auto;padding:8px 18px;">
+                            <i class="bi bi-arrow-up-right-circle"></i>
+                            <span id="careerBtnLabel">Graphic Design Notion</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Back Button -->
+                <a href="users.html" class="back-btn"><i class="bi bi-arrow-left me-1"></i>Back</a>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script>
+    const params   = new URLSearchParams(window.location.search);
+    const name     = params.get('name')   || 'Bassant Ali';
+    const email    = params.get('email')  || 'bassant.ali@email.com';
+    const role     = params.get('role')   || 'User';
+    const gender   = params.get('gender') || 'female';
+    const date     = params.get('date')   || '2023-08-01';
+    const status   = params.get('status') || 'Active';
+    const career   = 'Graphic Design';
+
+    document.getElementById('profileName').textContent  = name;
+    document.getElementById('profileEmail').textContent = email;
+    document.getElementById('infoRole').textContent     = role;
+    document.getElementById('infoDate').textContent     = date;
+    document.getElementById('infoCareer').textContent   = career;
+    document.getElementById('careerBtn').innerHTML      = career + '<small>Learn more</small>';
+
+    const isFrozen = status === 'Frozen';
+    const badge = document.getElementById('profileStatusBadge');
+    if (badge) {
+        badge.textContent = isFrozen ? 'Freezed' : 'Unfreezed';
+        badge.style.background = isFrozen ? 'rgba(231,76,60,0.10)' : 'rgba(39,174,96,0.10)';
+        badge.style.color      = isFrozen ? '#e74c3c' : '#27ae60';
+    }
+    // Career image: use view profile2 for graphic design
+    const careerImgEl = document.getElementById('careerImg');
+    if (careerImgEl) {
+        careerImgEl.src = '../assets/images/view profile2.png';
+    }
+    if (document.getElementById('careerBtnLabel'))
+        document.getElementById('careerBtnLabel').textContent = career + ' Notion';
+
+    // Avatar: female = users1, male = users2
+    document.getElementById('profileAvatar').src =
+        gender === 'female' ? '../assets/images/users1.png' : '../assets/images/users2.png';
+    </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAMYEZ - Signing in with Google</title>
+    <link rel="icon" href="../assets/images/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/CSS/style.css">
+</head>
+<body class="auth-wrapper">
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <img src="../assets/images/logo.png" onerror="this.src='https://via.placeholder.com/180x60/0B6BA0/FFFFFF?text=TAMYEZ'" alt="TAMYEZ">
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="../index.html#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html#resources">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../index.html#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-4 mt-3 mt-lg-0"><a href="login.html" class="btn btn-get-started">Login</a></li>
+                    <li class="nav-item ms-2 mt-2 mt-lg-0"><a href="register.html" class="btn btn-get-started">Register</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <div class="loading-text">Signing you in with Google...</div>
+    </div>
+
+    <div class="auth-body">
+        <div class="auth-card">
+            <div class="google-logo">
+                <svg width="32" height="32" viewBox="0 0 48 48">
+                    <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
+                    <path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 19.001 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
+                    <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
+                    <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+                </svg>
+            </div>
+            <h1 class="auth-title">Choose an account</h1>
+            <p class="auth-subtitle">to continue to TAMYEZ</p>
+
+            <div class="account-card" onclick="signInWithGoogle('demo@gmail.com')">
+                <div class="account-avatar">D</div>
+                <div class="account-info">
+                    <div class="account-name">Demo User</div>
+                    <div class="account-email">demo@gmail.com</div>
+                </div>
+                <i class="bi bi-chevron-right text-muted"></i>
+            </div>
+
+            <button class="btn-other" onclick="signInWithGoogle(null)">
+                <i class="bi bi-plus-circle me-2"></i> Use another account
+            </button>
+
+            <!-- Other email input (shown when "use another account" clicked) -->
+    <div id="otherEmailSection" style="display:none;margin-top:16px;">
+        <div style="margin-bottom:8px;">
+            <input type="email" id="otherEmail" class="form-control" placeholder="Enter your email address" style="border:1.5px solid #e8e8e8;border-radius:10px;padding:11px 14px;font-size:14px;width:100%;font-family:Inter,sans-serif;outline:none;">
+            <div id="otherEmailErr" style="display:none;color:#e74c3c;font-size:12px;margin-top:4px;">Please enter a valid email address.</div>
+        </div>
+        <button onclick="submitOtherEmail()" style="width:100%;padding:12px;background:#0B6BA0;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:Inter,sans-serif;">Continue</button>
+    </div>
+
+    <a href="javascript:history.back()" class="back-link">
+                <i class="bi bi-arrow-left"></i> Go Back
+            </a>
+        </div>
+    </div>
+
+    <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../assets/JS/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAMYEZ Admin - Settings</title>
+    <link rel="icon" href="../assets/images/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/CSS/style.css">
+</head>
+<body class="adm-body">
+    <header class="adm-topnav">
+        <div class="adm-topnav-inner">
+            <a href="../index.html" class="adm-topnav-logo">
+                <img src="../assets/images/logo.png" alt="TAMYEZ">
+            </a>
+            <nav class="adm-topnav-links" style="justify-content:flex-end">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="users.html">Users</a>
+                <a href="careers.html">Careers</a>
+                <a href="roadmaps.html">Roadmaps</a>
+                <a href="quizzes.html">Quizzes</a>
+                <a href="notifications.html">Notifications</a>
+            </nav>
+            <img src="../assets/images/profile.png" class="adm-topnav-avatar" alt="Admin"
+                 onclick="window.location.href='admin-profile.html'" style="cursor:pointer">
+        </div>
+    </header>
+    <div class="adm-layout">
+        <aside class="adm-sidebar">
+            <div class="adm-sidebar-brand">TAMYEZ Admin</div>
+            <nav class="adm-sidebar-nav">
+                <a href="dashboard.html"><i class="bi bi-house-door"></i>Dashboard</a>
+                <a href="users.html"><i class="bi bi-people"></i>Users</a>
+                <a href="careers.html"><i class="bi bi-briefcase"></i>Careers</a>
+                <a href="roadmaps.html"><i class="bi bi-map"></i>Roadmaps</a>
+                <a href="quizzes.html"><i class="bi bi-patch-question"></i>Quizzes</a>
+                <a href="notifications.html"><i class="bi bi-bell"></i>Notifications</a>
+                <a href="settings.html" class="adm-nav-active"><i class="bi bi-gear"></i>Settings</a>
+            </nav>
+        <div class="adm-signout-wrap">
+            <a href="../index.html" class="adm-signout-link">
+                <i class="bi bi-box-arrow-right"></i>Sign Out
+            </a>
+        </div>
+        </aside>
+        <main class="adm-main">
+            <h1 class="adm-page-title">Settings</h1>
+
+            <!-- Account Settings card -->
+            <div style="max-width:480px;margin-bottom:28px">
+                <div style="font-weight:700;font-size:16px;color:#1A1A1A;margin-bottom:14px">Account Settings</div>
+                <div class="adm-detail-card">
+                    <div style="margin-bottom:14px">
+                        <label style="display:block;font-size:12px;font-weight:600;color:#1A1A1A;margin-bottom:6px">Admin Name</label>
+                        <input type="text" id="stAdminName" placeholder="Admin Name"
+                               style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:9px 12px;font-family:'Inter',sans-serif;font-size:13px;outline:none;transition:border .2s"
+                               onfocus="this.style.borderColor='#0B6BA0'" onblur="this.style.borderColor='#e8e8e8'">
+                        <div id="err-stAdminName" style="color:#e74c3c;font-size:11px;margin-top:3px;display:none"></div>
+                    </div>
+                    <div style="margin-bottom:16px">
+                        <label style="display:block;font-size:12px;font-weight:600;color:#1A1A1A;margin-bottom:6px">Email</label>
+                        <input type="email" id="stEmail" placeholder="Email"
+                               style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:9px 12px;font-family:'Inter',sans-serif;font-size:13px;outline:none;transition:border .2s"
+                               onfocus="this.style.borderColor='#0B6BA0'" onblur="this.style.borderColor='#e8e8e8'">
+                        <div id="err-stEmail" style="color:#e74c3c;font-size:11px;margin-top:3px;display:none"></div>
+                    </div>
+                    <button class="adm-btn-add" style="padding:9px 20px;font-size:13px" onclick="saveAccountSettings()">Save Changes</button>
+                </div>
+            </div>
+
+            <!-- Platform Configurations card -->
+            <div style="max-width:480px;margin-bottom:28px">
+                <div style="font-weight:700;font-size:16px;color:#1A1A1A;margin-bottom:14px">Platform Configurations</div>
+                <div class="adm-detail-card">
+                    <div style="margin-bottom:14px">
+                        <label style="display:block;font-size:12px;font-weight:600;color:#1A1A1A;margin-bottom:6px">Site Name</label>
+                        <input type="text" id="stSiteName" placeholder="Site Name"
+                               style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:9px 12px;font-family:'Inter',sans-serif;font-size:13px;outline:none;transition:border .2s"
+                               onfocus="this.style.borderColor='#0B6BA0'" onblur="this.style.borderColor='#e8e8e8'">
+                        <div id="err-stSiteName" style="color:#e74c3c;font-size:11px;margin-top:3px;display:none"></div>
+                    </div>
+                    <div style="margin-bottom:16px">
+                        <label style="display:block;font-size:12px;font-weight:600;color:#1A1A1A;margin-bottom:6px">Contact Email</label>
+                        <input type="email" id="stContactEmail" placeholder="Contact Email"
+                               style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:9px 12px;font-family:'Inter',sans-serif;font-size:13px;outline:none;transition:border .2s"
+                               onfocus="this.style.borderColor='#0B6BA0'" onblur="this.style.borderColor='#e8e8e8'">
+                        <div id="err-stContactEmail" style="color:#e74c3c;font-size:11px;margin-top:3px;display:none"></div>
+                    </div>
+                    <button class="adm-btn-add" style="padding:9px 20px;font-size:13px" onclick="savePlatformSettings()">Save Changes</button>
+                </div>
+            </div>
+
+            <!-- Admin Team — full width -->
+            <div style="margin-bottom:28px">
+                <div style="font-weight:700;font-size:16px;color:#1A1A1A;margin-bottom:14px">Admin Team</div>
+                <div class="adm-table-card">
+                    <table class="adm-table">
+                        <thead>
+                            <tr><th>Name</th><th>Role</th></tr>
+                        </thead>
+                        <tbody id="stTeamBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../assets/JS/script.js"></script>
+    <script>
+    // Admin Team data (starts empty, populated by Save Changes)
+    let teamMembers = [
+        {name:'Alex Harper',   role:'Super Admin'},
+        {name:'Jordan Carter', role:'Content Manager'},
+        {name:'Riley Bennett', role:'User Support'},
+    ];
+
+    const roleColors = {
+        'Super Admin':    '#0B6BA0',
+        'Content Manager':'#27ae60',
+        'User Support':   '#e67e22',
+        'Admin':          '#9b59b6',
+    };
+
+    function renderTeam() {
+        const tbody = document.getElementById('stTeamBody');
+        if (!teamMembers.length) {
+            tbody.innerHTML = '<tr><td colspan="2" style="text-align:center;color:#999;padding:20px">No team members yet. Use Save Changes above to add.</td></tr>';
+            return;
+        }
+        tbody.innerHTML = teamMembers.map((m, i) => `
+            <tr>
+                <td style="font-weight:600;color:#1A1A1A">${m.name}</td>
+                <td style="color:${roleColors[m.role]||'#666'};font-weight:600;font-size:13px">${m.role}</td>
+            </tr>`).join('');
+    }
+
+    function showErr(id, msg) {
+        const el = document.getElementById('err-' + id);
+        const inp = document.getElementById(id);
+        if (el) { el.textContent = msg; el.style.display = 'block'; }
+        if (inp) inp.style.borderColor = '#e74c3c';
+    }
+    function clearErr(id) {
+        const el = document.getElementById('err-' + id);
+        const inp = document.getElementById(id);
+        if (el) { el.textContent = ''; el.style.display = 'none'; }
+        if (inp) inp.style.borderColor = '#e8e8e8';
+    }
+
+    function saveAccountSettings() {
+        const name  = document.getElementById('stAdminName').value.trim();
+        const email = document.getElementById('stEmail').value.trim();
+        let ok = true;
+        clearErr('stAdminName'); clearErr('stEmail');
+
+        if (!name)  { showErr('stAdminName', 'Admin name is required.'); ok = false; }
+        if (!email) { showErr('stEmail', 'Email is required.'); ok = false; }
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr('stEmail', 'Enter a valid email.'); ok = false; }
+        if (!ok) return;
+
+        // Add/update in Admin Team
+        const existing = teamMembers.findIndex(m => m.name === name);
+        if (existing !== -1) {
+            teamMembers[existing].name = name;
+        } else {
+            teamMembers.push({ name: name, role: 'Admin' });
+        }
+        // Update first member name if it was Alex Harper
+        if (teamMembers[0] && name) teamMembers[0].name = name;
+        renderTeam();
+
+        // Clear fields after save
+        document.getElementById('stAdminName').value = '';
+        document.getElementById('stEmail').value = '';
+    }
+
+    function savePlatformSettings() {
+        const site  = document.getElementById('stSiteName').value.trim();
+        const email = document.getElementById('stContactEmail').value.trim();
+        let ok = true;
+        clearErr('stSiteName'); clearErr('stContactEmail');
+
+        if (!site)  { showErr('stSiteName', 'Site name is required.'); ok = false; }
+        if (!email) { showErr('stContactEmail', 'Contact email is required.'); ok = false; }
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr('stContactEmail', 'Enter a valid email.'); ok = false; }
+        if (!ok) return;
+
+        // Clear fields after save
+        document.getElementById('stSiteName').value = '';
+        document.getElementById('stContactEmail').value = '';
+
+        // Update team member contact info if available
+        renderTeam();
+    }
+
+    // Live clear errors on input
+    ['stAdminName','stEmail','stSiteName','stContactEmail'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', () => clearErr(id));
+    });
+
+    renderTeam();
+    </script>
+</body>
+</html>

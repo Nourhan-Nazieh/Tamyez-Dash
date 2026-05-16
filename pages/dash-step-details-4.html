@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAMYEZ Admin - Step Details</title>
+    <link rel="icon" href="../assets/images/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/CSS/style.css">
+</head>
+<body class="adm-body">
+
+    <header class="adm-topnav">
+        <div class="adm-topnav-inner">
+            <a href="../index.html" class="adm-topnav-logo">
+                <img src="../assets/images/logo.png" alt="TAMYEZ">
+                
+            </a>
+            <nav class="adm-topnav-links" style="justify-content:flex-end">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="users.html">Users</a>
+                <a href="careers.html">Careers</a>
+                <a href="roadmaps.html" class="active">Roadmaps</a>
+                <a href="quizzes.html">Quizzes</a>
+                <a href="notifications.html">Notifications</a>
+            </nav>
+            <img src="../assets/images/profile.png" class="adm-topnav-avatar" alt="Admin"
+                 onclick="window.location.href='admin-profile.html'" style="cursor:pointer">
+        </div>
+    </header>
+
+    <div class="adm-layout">
+        <aside class="adm-sidebar">
+            <div class="adm-sidebar-brand">TAMYEZ Admin</div>
+            <nav class="adm-sidebar-nav">
+                <a href="dashboard.html"><i class="bi bi-house-door"></i>Dashboard</a>
+                <a href="users.html"><i class="bi bi-people"></i>Users</a>
+                <a href="careers.html"><i class="bi bi-briefcase"></i>Careers</a>
+                <a href="roadmaps.html" class="adm-nav-active"><i class="bi bi-map"></i>Roadmaps</a>
+                <a href="quizzes.html"><i class="bi bi-patch-question"></i>Quizzes</a>
+                <a href="notifications.html"><i class="bi bi-bell"></i>Notifications</a>
+                <a href="settings.html"><i class="bi bi-gear"></i>Settings</a>
+            </nav>
+        <div class="adm-signout-wrap">
+            <a href="../index.html" class="adm-signout-link">
+                <i class="bi bi-box-arrow-right"></i>Sign Out
+            </a>
+        </div>
+        </aside>
+
+        <main class="adm-main">
+            <div style="margin-bottom:20px;">
+                <a href="javascript:history.back()" style="display:inline-flex;align-items:center;gap:6px;color:#666;text-decoration:none;font-size:13px;font-weight:600;margin-bottom:6px;"><i class="bi bi-arrow-left"></i> Back</a>
+                <h2 id="stepTitle" style="font-weight:800;font-size:20px;color:#1A1A1A;letter-spacing:-.3px;margin:0;"></h2>
+                <p id="stepSubtitle" style="font-size:13px;color:#999;margin-top:2px;"></p>
+            </div>
+
+            <!-- Step Description -->
+            <div class="sd-desc-card">
+                <h3 class="sd-section-title">Step Description</h3>
+                <p class="sd-desc-text" id="stepDesc"></p>
+            </div>
+
+            <!-- Available Courses -->
+            <div class="sd-section-card">
+                <h3 class="sd-section-title">Available Courses</h3>
+                <div class="sd-resource-list" id="coursesList"></div>
+            </div>
+
+            <!-- Recommended Books -->
+            <div class="sd-section-card">
+                <h3 class="sd-section-title">Recommended Books</h3>
+                <div class="sd-resource-list" id="booksList"></div>
+            </div>
+
+            <!-- YouTube Explanations -->
+            <div class="sd-section-card">
+                <h3 class="sd-section-title">YouTube Explanations</h3>
+                <div class="sd-resource-list" id="youtubeList"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../assets/JS/script.js"></script>
+    <script>
+    const params   = new URLSearchParams(window.location.search);
+    const stepNum  = parseInt(params.get("step")) || 4;
+    const career   = params.get("name") || "Software Engineering";
+
+    const stepDetails = {
+        1: { name:"Foundational Skills",          desc:"This step focuses on developing core competencies crucial for success. You will learn to communicate effectively, solve problems creatively, and collaborate seamlessly with others.",
+             courses:["Communication Skills","Problem Solving","Teamwork"], books:["The Art of Communication","Creative Problem Solving","Teamwork Dynamics"], youtube:["Communication Skills Explained","Problem Solving Techniques","Teamwork and Collaboration"] },
+        2: { name:"Industry Knowledge",            desc:"Gain a deep understanding of the industry, including key trends, technologies, and practices that shape modern teams.",
+             courses:["Industry Overview","Key Technologies","Market Trends"], books:["Industry Handbook","Tech Landscape 2024","Market Intelligence"], youtube:["Industry Deep Dive","Technology Overview","Market Analysis"] },
+        3: { name:"Advanced Techniques",           desc:"Master advanced methods and approaches used by professionals in the field. Build expertise that sets you apart from others.",
+             courses:["Advanced Methods","Expert Techniques","Professional Tools"], books:["Advanced Practitioner","Expert Guide","Professional Methods"], youtube:["Advanced Techniques Tutorial","Expert Walkthrough","Pro-Level Training"] },
+        4: { name:"Project & Portfolio Building", desc:"Apply your skills to real projects and build a portfolio that showcases your abilities to potential employers.",
+             courses:["Project Management","Portfolio Building","Case Studies"], books:["Portfolio Design","Project Mastery","Case Study Handbook"], youtube:["Portfolio Tutorial","Project Walkthrough","Case Study Examples"] },
+        5: { name:"Career Preparation",            desc:"Prepare for the job market with resume writing, interview skills, and networking strategies tailored to your chosen career.",
+             courses:["Resume Writing","Interview Preparation","Networking Skills"], books:["Career Launch","Interview Mastery","Networking for Professionals"], youtube:["Resume Tips","Interview Prep Tutorial","Networking Strategies"] },
+    };
+
+    const step = stepDetails[stepNum] || stepDetails[1];
+    document.getElementById("stepTitle").textContent    = "Step " + stepNum + ": " + step.name;
+    document.getElementById("stepSubtitle").textContent = career + " Career Path";
+    document.getElementById("stepDesc").textContent     = step.desc;
+    document.title = "TAMYEZ Admin - Step " + stepNum;
+
+    function makeResource(icon, colorClass, name, desc) {
+        return `<div class="sd-resource-item">
+            <div class="sd-resource-icon ${colorClass}"><i class="bi ${icon}"></i></div>
+            <div class="sd-resource-info">
+                <div class="sd-resource-name">${name}</div>
+                <div class="sd-resource-sub">${desc}</div>
+            </div>
+            <i class="bi bi-chevron-right sd-chevron"></i>
+        </div>`;
+    }
+
+    document.getElementById("coursesList").innerHTML  = step.courses.map(c  => makeResource("bi-play-circle-fill",  "sd-icon-blue",   c, "Online course")).join("");
+    document.getElementById("booksList").innerHTML    = step.books.map(b    => makeResource("bi-book-fill",          "sd-icon-orange", b, "Recommended reading")).join("");
+    document.getElementById("youtubeList").innerHTML  = step.youtube.map(y  => makeResource("bi-youtube",            "sd-icon-red",    y, "Video explanation")).join("");
+    </script>
+</body>
+</html>

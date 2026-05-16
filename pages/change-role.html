@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAMYEZ Admin - Change User Role</title>
+    <link rel="icon" href="../assets/images/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/CSS/style.css">
+    <style>
+        .change-role-wrap {
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 10px 0 40px;
+        }
+        .change-role-title {
+            font-weight: 800;
+            font-size: 22px;
+            color: #1A1A1A;
+            margin-bottom: 28px;
+        }
+        .role-option {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: #fff;
+            border: 1.5px solid #e8e8e8;
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .role-option:hover {
+            border-color: #0B6BA0;
+        }
+        .role-option.selected {
+            border-color: #0B6BA0;
+            background: rgba(11,107,160,0.03);
+        }
+        .role-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #0B6BA0;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .role-option-text .role-name {
+            font-weight: 700;
+            font-size: 14px;
+            color: #1A1A1A;
+        }
+        .role-option-text .role-desc {
+            font-size: 12px;
+            color: #999;
+            margin-top: 2px;
+        }
+        .role-btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+        .btn-cancel-role {
+            padding: 11px 28px;
+            border: 1.5px solid #e8e8e8;
+            border-radius: 10px;
+            background: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+        .btn-cancel-role:hover { border-color: #0B6BA0; color: #0B6BA0; }
+        .btn-update-role {
+            padding: 11px 28px;
+            border: none;
+            border-radius: 10px;
+            background: #0B6BA0;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+            box-shadow: 0 4px 14px rgba(11,107,160,0.25);
+        }
+        .btn-update-role:hover { background: #0d83c4; }
+    </style>
+</head>
+<body class="adm-body">
+    <!-- Top Navbar -->
+    <header class="adm-topnav">
+        <div class="adm-topnav-inner">
+            <a href="../index.html" class="adm-topnav-logo">
+                <img src="../assets/images/logo.png" alt="TAMYEZ">
+                
+            </a>
+            <nav class="adm-topnav-links" style="justify-content:flex-end">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="users.html" class="active">Users</a>
+                <a href="careers.html">Careers</a>
+                <a href="roadmaps.html">Roadmaps</a>
+                <a href="quizzes.html">Quizzes</a>
+                <a href="notifications.html">Notifications</a>
+            </nav>
+            <img src="../assets/images/profile.png" class="adm-topnav-avatar" alt="Admin" onclick="window.location.href='admin-profile.html'" style="cursor:pointer">
+        </div>
+    </header>
+
+    <div class="adm-layout">
+        <aside class="adm-sidebar">
+            <div class="adm-sidebar-brand">TAMYEZ Admin</div>
+            <nav class="adm-sidebar-nav">
+                <a href="dashboard.html"><i class="bi bi-house-door"></i>Dashboard</a>
+                <a href="users.html" class="adm-nav-active"><i class="bi bi-people"></i>Users</a>
+                <a href="careers.html"><i class="bi bi-briefcase"></i>Careers</a>
+            <a href="roadmaps.html"><i class="bi bi-map"></i>Roadmaps</a>
+                <a href="quizzes.html"><i class="bi bi-patch-question"></i>Quizzes</a>
+                <a href="notifications.html"><i class="bi bi-bell"></i>Notifications</a>
+                <a href="settings.html"><i class="bi bi-gear"></i>Settings</a>
+            </nav>
+        <div class="adm-signout-wrap">
+            <a href="../index.html" class="adm-signout-link">
+                <i class="bi bi-box-arrow-right"></i>Sign Out
+            </a>
+        </div>
+        </aside>
+
+        <main class="adm-main">
+            <div class="change-role-wrap">
+                <h1 class="change-role-title">Change User Role</h1>
+
+                <!-- User role -->
+                <label class="role-option selected" id="opt-user" onclick="selectRole('user')">
+                    <input type="radio" name="roleChoice" id="radio-user" value="user" checked>
+                    <div class="role-option-text">
+                        <div class="role-name">User</div>
+                        <div class="role-desc">Standard user with basic access.</div>
+                    </div>
+                </label>
+
+                <!-- Admin role -->
+                <label class="role-option" id="opt-admin" onclick="selectRole('admin')">
+                    <input type="radio" name="roleChoice" id="radio-admin" value="admin">
+                    <div class="role-option-text">
+                        <div class="role-name">Admin</div>
+                        <div class="role-desc">Admin with elevated permissions.</div>
+                    </div>
+                </label>
+
+                <!-- Super Admin role -->
+                <label class="role-option" id="opt-super" onclick="selectRole('super')">
+                    <input type="radio" name="roleChoice" id="radio-super" value="super">
+                    <div class="role-option-text">
+                        <div class="role-name">Super Admin</div>
+                        <div class="role-desc">Super Admin with full system control.</div>
+                    </div>
+                </label>
+
+                <!-- Buttons -->
+                <div class="role-btn-group">
+                    <button class="btn-cancel-role" onclick="history.back()">Cancel</button>
+                    <button class="btn-update-role" onclick="applyRole()">Update Role</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script>
+    function selectRole(key) {
+        ['user','admin','super'].forEach(k => {
+            document.getElementById('opt-' + k).classList.remove('selected');
+            document.getElementById('radio-' + k).checked = false;
+        });
+        document.getElementById('opt-' + key).classList.add('selected');
+        document.getElementById('radio-' + key).checked = true;
+    }
+
+    function applyRole() {
+        window.location.href = 'users.html';
+    }
+
+    // Read current role from URL if passed
+    const params = new URLSearchParams(window.location.search);
+    const currentRole = params.get('role') || 'User';
+    if (currentRole === 'Admin')       selectRole('admin');
+    else if (currentRole === 'Super Admin') selectRole('super');
+    else selectRole('user');
+    </script>
+</body>
+</html>

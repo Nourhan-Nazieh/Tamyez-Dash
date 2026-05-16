@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAMYEZ Admin - Add New Book</title>
+    <link rel="icon" href="../assets/images/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/CSS/style.css">
+</head>
+<body class="adm-body">
+    <header class="adm-topnav">
+        <div class="adm-topnav-inner">
+            <a href="../index.html" class="adm-topnav-logo">
+                <img src="../assets/images/logo.png" alt="TAMYEZ">
+                
+            </a>
+            <nav class="adm-topnav-links" style="justify-content:flex-end">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="users.html">Users</a>
+                <a href="careers.html" class="active">Careers</a>
+                <a href="roadmaps.html">Roadmaps</a>
+                <a href="quizzes.html">Quizzes</a>
+                <a href="notifications.html">Notifications</a>
+            </nav>
+            <img src="../assets/images/profile.png" class="adm-topnav-avatar" alt="Admin" onclick="window.location.href='admin-profile.html'" style="cursor:pointer">
+        </div>
+    </header>
+    <div class="adm-layout">
+            <aside class="adm-sidebar">
+            <div class="adm-sidebar-brand">TAMYEZ Admin</div>
+            <nav class="adm-sidebar-nav">
+                <a href="dashboard.html"><i class="bi bi-house-door"></i>Dashboard</a>
+                <a href="users.html"><i class="bi bi-people"></i>Users</a>
+                <a href="careers.html" class="adm-nav-active"><i class="bi bi-briefcase"></i>Careers</a>
+                <a href="quizzes.html"><i class="bi bi-patch-question"></i>Quizzes</a>
+                <a href="notifications.html"><i class="bi bi-bell"></i>Notifications</a>
+                <a href="settings.html"><i class="bi bi-gear"></i>Settings</a>
+            </nav>
+        <div class="adm-signout-wrap">
+            <a href="../index.html" class="adm-signout-link">
+                <i class="bi bi-box-arrow-right"></i>Sign Out
+            </a>
+        </div>
+        </aside>
+        <main class="adm-main">
+            <div style="margin-bottom:22px;">
+                <a href="javascript:history.back()" style="display:inline-flex;align-items:center;gap:6px;color:#666;text-decoration:none;font-size:13px;font-weight:600;margin-bottom:6px;"><i class="bi bi-arrow-left"></i> Back</a>
+                <h2 style="font-weight:800;font-size:20px;color:#1A1A1A;letter-spacing:-.3px;">Add New Book</h2>
+            </div>
+            <div style="max-width:560px;">
+                <div style="background:#fff;border-radius:14px;border:1px solid #e8e8e8;padding:24px 26px;">
+                    <div class="adm-form-group">
+                        <label class="adm-form-label">Book Title</label>
+                        <input type="text" class="adm-form-input" id="bookTitle" placeholder="Enter book title">
+                        <div class="field-error" id="err-bookTitle"></div>
+                    </div>
+                    <div class="adm-form-group">
+                        <label class="adm-form-label">Book Description</label>
+                        <textarea class="adm-form-input" id="bookDesc" rows="3" placeholder="Brief description" style="resize:vertical;min-height:80px;"></textarea>
+                    </div>
+                    <div class="adm-form-group">
+                        <label class="adm-form-label">Book URL / ISBN</label>
+                        <input type="text" class="adm-form-input" id="bookUrl" placeholder="Enter URL or ISBN">
+                    </div>
+                    <div class="adm-form-group">
+                        <label class="adm-form-label">Language</label>
+                        <div style="display:flex;gap:20px;margin-top:6px;">
+                            <label style="display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;"><input type="radio" name="lang" value="Arabic"> Arabic</label>
+                            <label style="display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;"><input type="radio" name="lang" value="English" checked> English</label>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:10px;margin-top:8px;">
+                        <button onclick="addAnother()" style="flex:1;padding:12px;border:1.5px solid #0B6BA0;color:#0B6BA0;background:#fff;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;"><i class="bi bi-plus-lg me-1"></i> Add Another Book</button>
+                        <button onclick="submitBook()" style="flex:1;padding:12px;background:#0B6BA0;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">Add Book</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../assets/JS/script.js"></script>
+    <script>
+    const params = new URLSearchParams(window.location.search);
+    const careerName = params.get('career') || 'Data Science';
+    function submitBook() {
+        const t = document.getElementById('bookTitle').value.trim();
+        const e = document.getElementById('err-bookTitle');
+        if (!t) { e.textContent='Book title is required.'; e.style.cssText='display:block;color:#e74c3c;font-size:12px;'; return; }
+        window.location.href = 'update-career.html?name=' + encodeURIComponent(careerName);
+    }
+    function addAnother() {
+        const t = document.getElementById('bookTitle').value.trim();
+        const e = document.getElementById('err-bookTitle');
+        if (!t) { e.textContent='Book title is required.'; e.style.cssText='display:block;color:#e74c3c;font-size:12px;'; return; }
+        document.getElementById('bookTitle').value = '';
+        document.getElementById('bookDesc').value  = '';
+        document.getElementById('bookUrl').value   = '';
+        document.getElementById('bookTitle').focus();
+    }
+    </script></body>
+</html>

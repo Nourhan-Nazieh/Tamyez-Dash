@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAMYEZ Admin - Career Details</title>
+    <link rel="icon" href="../assets/images/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/CSS/style.css">
+    <style>
+        .cd-page { display:grid; grid-template-columns:1fr 280px; gap:18px; align-items:start; }
+        .cd-card { background:#fff; border-radius:12px; border:1px solid #e8e8e8; padding:18px 20px; margin-bottom:14px; }
+        .cd-card-title { font-weight:700; font-size:15px; color:#1A1A1A; margin-bottom:14px; display:flex; align-items:center; justify-content:space-between; }
+        .cd-info-label { font-size:11px; font-weight:600; color:#999; text-transform:uppercase; letter-spacing:.5px; margin-bottom:3px; }
+        .cd-info-val { font-size:13px; font-weight:600; color:#1A1A1A; }
+        /* Resource rows */
+        .cd-res-row { display:flex; align-items:center; justify-content:space-between; padding:9px 0; border-bottom:1px solid #f5f5f5; }
+        .cd-res-row:last-child { border-bottom:none; }
+        .cd-res-left { display:flex; align-items:center; gap:10px; font-size:13px; color:#1A1A1A; font-weight:500; flex:1; }
+        /* Inline edit */
+        .cd-res-input { flex:1; border:1.5px solid #0B6BA0; border-radius:8px; padding:5px 10px; font-size:13px; font-family:'Inter',sans-serif; outline:none; background:#f0f7ff; }
+        .cd-edit-ic { background:none; border:none; color:#ccc; cursor:pointer; font-size:14px; padding:2px 4px; flex-shrink:0; }
+        .cd-edit-ic:hover { color:#0B6BA0; }
+        .cd-save-ic { background:none; border:none; color:#27ae60; cursor:pointer; font-size:14px; padding:2px 4px; flex-shrink:0; display:none; }
+        /* Roadmap table */
+        .cd-step-table { width:100%; border-collapse:collapse; font-size:13px; }
+        .cd-step-table thead th { font-size:11px; font-weight:700; color:#999; text-transform:uppercase; letter-spacing:.5px; padding:8px 10px; border-bottom:2px solid #e8e8e8; text-align:left; }
+        .cd-step-table tbody td { padding:9px 10px; border-bottom:1px solid #f5f5f5; vertical-align:middle; }
+        .cd-step-table tbody tr:last-child td { border-bottom:none; }
+        .cd-step-title-cell { color:#0B6BA0; font-weight:500; font-size:12px; }
+        .cd-step-input { border:1.5px solid #0B6BA0; border-radius:6px; padding:4px 8px; font-size:12px; font-family:'Inter',sans-serif; outline:none; background:#f0f7ff; width:100%; display:none; }
+        .cd-step-actions { display:flex; gap:4px; }
+        .cd-step-ic { background:none; border:none; color:#bbb; cursor:pointer; font-size:13px; padding:2px 4px; border-radius:4px; transition:all .15s; }
+        .cd-step-ic:hover { color:#0B6BA0; background:rgba(11,107,160,.06); }
+        .cd-step-ic.danger:hover { color:#e74c3c; background:rgba(231,76,60,.06); }
+        /* Right column */
+        .cd-right-img { background:#fff; border-radius:12px; border:1px solid #e8e8e8; overflow:hidden; margin-bottom:12px; }
+        .cd-right-img img { width:100%; height:160px; object-fit:cover; display:block; }
+        .cd-right-img-body { padding:12px 14px; }
+        .cd-right-img-name { font-weight:800; font-size:14px; color:#1A1A1A; margin-bottom:4px; }
+        .cd-right-img-desc { font-size:11px; color:#999; line-height:1.6; }
+        .cd-action-btn { width:100%; padding:9px 14px; border-radius:10px; font-size:13px; font-weight:700; font-family:'Inter',sans-serif; cursor:pointer; border:1.5px solid; margin-bottom:8px; transition:all .2s; display:block; text-align:center; }
+        .cd-btn-blue { background:#0B6BA0; color:#fff; border-color:#0B6BA0; }
+        .cd-btn-blue:hover { background:#0d83c4; }
+        .cd-btn-grey { background:#fff; color:#666; border-color:#e8e8e8; }
+        .cd-btn-grey:hover { border-color:#0B6BA0; color:#0B6BA0; }
+        .cd-btn-red  { background:#fff; color:#e74c3c; border-color:rgba(231,76,60,.3); }
+        .cd-btn-red:hover  { background:rgba(231,76,60,.05); }
+        /* Add step form */
+        .cd-add-step-form { background:#f0f7ff; border:1.5px solid #d0e8f8; border-radius:10px; padding:12px 14px; margin-bottom:10px; display:none; }
+        .cd-add-step-form input { width:100%; border:1.5px solid #c0d8ec; border-radius:8px; padding:7px 10px; font-size:13px; font-family:'Inter',sans-serif; outline:none; margin-bottom:8px; }
+        .cd-add-step-form input:focus { border-color:#0B6BA0; }
+        .cd-step-form-btns { display:flex; gap:8px; justify-content:flex-end; }
+        /* Settings toast */
+        .cd-settings-panel { background:#fff; border:1.5px solid #e8e8e8; border-radius:10px; padding:12px 14px; margin-top:6px; display:none; font-size:12px; color:#555; }
+        @media(max-width:900px) { .cd-page { grid-template-columns:1fr; } }
+    </style>
+</head>
+<body class="adm-body">
+    <header class="adm-topnav">
+        <div class="adm-topnav-inner">
+            <a href="../index.html" class="adm-topnav-logo"><img src="../assets/images/logo.png" alt="TAMYEZ"></a>
+            <nav class="adm-topnav-links" style="justify-content:flex-end">
+                <a href="dashboard.html">Dashboard</a><a href="users.html">Users</a>
+                <a href="careers.html" class="active">Careers</a><a href="roadmaps.html">Roadmaps</a>
+                <a href="quizzes.html">Quizzes</a><a href="notifications.html">Notifications</a>
+            </nav>
+            <img src="../assets/images/profile.png" class="adm-topnav-avatar" alt="Admin" onclick="window.location.href='admin-profile.html'" style="cursor:pointer">
+        </div>
+    </header>
+    <div class="adm-layout">
+        <aside class="adm-sidebar">
+            <div class="adm-sidebar-brand">TAMYEZ Admin</div>
+            <nav class="adm-sidebar-nav">
+                <a href="dashboard.html"><i class="bi bi-house-door"></i>Dashboard</a>
+                <a href="users.html"><i class="bi bi-people"></i>Users</a>
+                <a href="careers.html" class="adm-nav-active"><i class="bi bi-briefcase"></i>Careers</a>
+                <a href="roadmaps.html"><i class="bi bi-map"></i>Roadmaps</a>
+                <a href="quizzes.html"><i class="bi bi-patch-question"></i>Quizzes</a>
+                <a href="notifications.html"><i class="bi bi-bell"></i>Notifications</a>
+                <a href="settings.html"><i class="bi bi-gear"></i>Settings</a>
+            </nav>
+            <div class="adm-signout-wrap">
+                <a href="../index.html" class="adm-signout-link"><i class="bi bi-box-arrow-right"></i>Sign Out</a>
+            </div>
+        </aside>
+        <main class="adm-main">
+            <div style="margin-bottom:14px">
+                <a href="careers.html" style="color:#0B6BA0;font-size:13px;font-weight:600;text-decoration:none"><i class="bi bi-arrow-left me-1"></i>Back</a>
+            </div>
+            <div class="cd-page">
+                <!-- LEFT COLUMN -->
+                <div>
+                    <!-- Career Details header card -->
+                    <div class="cd-card">
+                        <div style="font-weight:800;font-size:18px;color:#1A1A1A;margin-bottom:6px">Career Details</div>
+                        <div style="font-size:12px;color:#999;line-height:1.6;margin-bottom:16px">This page provides a comprehensive overview of the selected course, including its title, description, instructor, duration, and a detailed list of modules. Administrators can review all aspects of the course content and structure.</div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                            <div><div class="cd-info-label">Career name</div><div class="cd-info-val" id="cdName">Data Science specialist</div></div>
+                            <div><div class="cd-info-label">Total steps</div><div class="cd-info-val" id="cdSteps">5</div></div>
+                        </div>
+                    </div>
+
+                    <!-- Courses -->
+                    <div class="cd-card">
+                        <div class="cd-card-title">Courses</div>
+                        <div id="cdCourses"></div>
+                    </div>
+
+                    <!-- Books -->
+                    <div class="cd-card">
+                        <div class="cd-card-title">Books</div>
+                        <div id="cdBooks"></div>
+                    </div>
+
+                    <!-- YouTube -->
+                    <div class="cd-card">
+                        <div class="cd-card-title">YouTube Resources</div>
+                        <div id="cdYT"></div>
+                    </div>
+
+                    <!-- Roadmap -->
+                    <div class="cd-card">
+                        <div class="cd-card-title">
+                            Career Roadmap
+                            <button class="adm-btn-add" style="font-size:11px;padding:4px 10px" onclick="openAddStep()">Add roadmap step</button>
+                        </div>
+
+                        <!-- Add step form (hidden by default) -->
+                        <div class="cd-add-step-form" id="addStepForm">
+                            <input type="text" id="newStepInput" placeholder="Enter step title..." onkeydown="if(event.key==='Enter')confirmAddStep()">
+                            <div class="cd-step-form-btns">
+                                <button class="adm-btn-cancel" style="font-size:12px;padding:5px 12px" onclick="cancelAddStep()">Cancel</button>
+                                <button class="adm-btn-confirm" style="font-size:12px;padding:5px 12px" onclick="confirmAddStep()">Add Step</button>
+                            </div>
+                        </div>
+
+                        <table class="cd-step-table">
+                            <thead><tr><th>Steps</th><th>Title</th><th>Actions</th></tr></thead>
+                            <tbody id="cdStepRows"></tbody>
+                        </table>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+                            <a href="careers.html" style="padding:8px 18px;border:1.5px solid #e8e8e8;border-radius:8px;font-size:13px;font-weight:600;color:#666;text-decoration:none">Back</a>
+                            <button class="adm-btn-add" onclick="updateRoadmap()">Update roadmap</button>
+                        </div>
+                    </div>
+
+                    <!-- Edit Step Modal -->
+                    <div class="adm-modal-overlay" id="editStepModal">
+                        <div class="adm-modal">
+                            <h3>Edit Step</h3>
+                            <input type="text" id="editStepInput" style="width:100%;border:1.5px solid #e8e8e8;border-radius:8px;padding:9px 12px;font-size:13px;font-family:'Inter',sans-serif;outline:none;margin:10px 0 16px">
+                            <div class="adm-modal-btns">
+                                <button class="adm-btn-cancel" onclick="admCloseModal('editStepModal')">Cancel</button>
+                                <button class="adm-btn-confirm" onclick="saveEditStep()">Save</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step Settings Modal -->
+                    <div class="adm-modal-overlay" id="stepSettingsModal">
+                        <div class="adm-modal">
+                            <h3>Step Settings</h3>
+                            <p style="font-size:13px;color:#666;margin-bottom:16px">Configure visibility and access settings for this step.</p>
+                            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+                                <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer"><input type="checkbox" checked> Visible to all users</label>
+                                <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer"><input type="checkbox"> Requires previous step</label>
+                                <label style="display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer"><input type="checkbox"> Mark as optional</label>
+                            </div>
+                            <div class="adm-modal-btns">
+                                <button class="adm-btn-cancel" onclick="admCloseModal('stepSettingsModal')">Cancel</button>
+                                <button class="adm-btn-confirm" onclick="admCloseModal('stepSettingsModal')">Save Settings</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN -->
+                <div>
+                    <div class="cd-right-img">
+                        <img id="cdImg" src="../assets/images/careers detailes.png" alt="Career">
+                        <div class="cd-right-img-body">
+                            <div class="cd-right-img-name" id="cdImgName">Data Science specialist..</div>
+                            <div class="cd-right-img-desc">This page provides a comprehensive overview of the selected course, including its title, description, instructor, duration, and a detailed list of modules. Administrators can review all aspects of the course content and structure......</div>
+                        </div>
+                    </div>
+                    <button class="cd-action-btn cd-btn-blue" onclick="window.location.href='update-career.html'+window.location.search"><i class="bi bi-pencil me-1"></i>Update Career</button>
+                    <button class="cd-action-btn cd-btn-grey" onclick="admShowModal('frzCarM')"><i class="bi bi-snow me-1"></i>Freeze Career</button>
+                    <button class="cd-action-btn cd-btn-red"  onclick="admShowModal('delCarM')"><i class="bi bi-trash me-1"></i>Delete Career</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="adm-modal-overlay" id="frzCarM"><div class="adm-modal"><h3>Freeze Career</h3><p style="color:#666;font-size:13px;margin-bottom:16px">Are you sure you want to freeze this career path?</p><div class="adm-modal-btns"><button class="adm-btn-cancel" onclick="admCloseModal('frzCarM')">Cancel</button><button class="adm-btn-confirm" style="background:#e67e22" onclick="admCloseModal('frzCarM')">Freeze</button></div></div></div>
+    <div class="adm-modal-overlay" id="delCarM"><div class="adm-modal"><h3>Delete Career</h3><p style="color:#666;font-size:13px;margin-bottom:16px">Delete this career? Cannot be undone.</p><div class="adm-modal-btns"><button class="adm-btn-cancel" onclick="admCloseModal('delCarM')">Cancel</button><button class="adm-btn-confirm adm-btn-danger" onclick="window.location.href='careers.html'">Delete</button></div></div></div>
+    <div class="adm-modal-overlay" id="restoreStepModal"><div class="adm-modal"><h3><i class="bi bi-arrow-counterclockwise me-2" style="color:#27ae60"></i>Restore Step</h3><p style="color:#666;font-size:13px;margin-bottom:16px">This step will be restored to its original state.</p><div class="adm-modal-btns"><button class="adm-btn-cancel" onclick="admCloseModal('restoreStepModal')">Cancel</button><button class="adm-btn-confirm" style="background:#27ae60" onclick="admCloseModal('restoreStepModal')">Restore</button></div></div></div>
+    <div class="adm-modal-overlay" id="deleteStepModal"><div class="adm-modal" style="border-top:4px solid #e74c3c"><h3>Delete Step</h3><p style="color:#666;font-size:13px;margin-bottom:16px">Are you sure you want to delete <strong id="delStepName"></strong>?</p><div style="display:flex;flex-direction:column;gap:8px"><button class="adm-btn-confirm adm-btn-danger" style="width:100%;justify-content:center" onclick="confirmDeleteStep()"><i class="bi bi-trash me-1"></i>Delete Step</button><button class="adm-btn-cancel" style="width:100%;text-align:center" onclick="admCloseModal('deleteStepModal')">Cancel</button></div></div></div>
+
+    <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../assets/JS/script.js"></script>
+    <script>
+    const params = new URLSearchParams(window.location.search);
+    const career = params.get('name') || 'Data Science';
+
+    const DATA = {
+        'Data Science':        {steps:5, courses:['Data Analysis Basics','Advanced Visualization'],   books:['Data Science Handbook','Machine Learning Mastery'],   yt:['Data Science Tutorials','Machine Learning Lectures'],   roadmap:['Introduction to Data Analysis','Data Visualization Techniques','Machine Learning Fundamentals','Data Wrangling and Cleaning','Advanced Data Science Topics'],   img:'careers data science.png'},
+        'Software Engineering':{steps:5, courses:['Frontend Development','Backend APIs'],             books:['Clean Code','The Pragmatic Programmer'],              yt:['Web Dev Crash Course','Node.js Tutorial'],              roadmap:['HTML & CSS Basics','JavaScript Fundamentals','React Framework','Node.js & Express','Database Design'],                                                     img:'careers software.png'},
+        'Product Management':  {steps:5, courses:['Product Strategy','Agile Methods'],               books:['Inspired','The Lean Startup'],                        yt:['PM Fundamentals','Agile Scrum Master'],                 roadmap:['Product Thinking','Market Research','Roadmapping','Stakeholder Management','Product Launch'],                                                               img:'careers product management.png'},
+        'UX/UI Design':        {steps:5, courses:['UX Fundamentals','UI Design Systems'],            books:["Don't Make Me Think",'Design of Everyday Things'],    yt:['Figma Tutorial','UX Research Methods'],                roadmap:['Design Thinking','User Research','Wireframing','Prototyping','Usability Testing'],                                                                         img:'careers UxUI.png'},
+        'Marketing':           {steps:5, courses:['Digital Marketing','Content Strategy'],           books:['Marketing Management','Contagious'],                  yt:['SEO Masterclass','Social Media Marketing'],            roadmap:['Marketing Fundamentals','Brand Building','Content Creation','Analytics','Campaign Management'],                                                          img:'careersMarketing.png'},
+        'Sales':               {steps:5, courses:['Sales Fundamentals','CRM Tools'],                 books:['The Sales Bible','SPIN Selling'],                     yt:['Sales Techniques','CRM Tutorial'],                     roadmap:['Prospecting','Lead Qualification','Presentation Skills','Negotiation','Closing Deals'],                                                                    img:'careers sales.png'},
+    };
+    const d = DATA[career] || DATA['Data Science'];
+    let roadmapSteps = [...d.roadmap];
+    let editingStepIdx = null;
+    let deletingStepIdx = null;
+
+    document.getElementById('cdName').textContent    = career + ' specialist';
+    document.getElementById('cdSteps').textContent   = d.steps;
+    document.getElementById('cdImgName').textContent = career + ' specialist..';
+    document.getElementById('cdImg').src = '../assets/images/' + (d.img || 'careers detailes.png');
+    document.title = 'TAMYEZ Admin - ' + career;
+
+    /* ── Resource lists with inline edit ── */
+    function buildResRows(containerId, items, iconClass, iconColor) {
+        document.getElementById(containerId).innerHTML = items.map((item, i) => `
+            <div class="cd-res-row" id="${containerId}-row-${i}">
+                <div class="cd-res-left">
+                    <i class="${iconClass}" style="color:${iconColor};flex-shrink:0"></i>
+                    <span class="cd-res-text">${item}</span>
+                    <input class="cd-res-input" style="display:none" value="${item}" onblur="saveResEdit('${containerId}',${i})" onkeydown="if(event.key==='Enter')saveResEdit('${containerId}',${i});if(event.key==='Escape')cancelResEdit('${containerId}',${i})">
+                </div>
+                <div style="display:flex;gap:2px">
+                    <button class="cd-save-ic" id="${containerId}-save-${i}" onclick="saveResEdit('${containerId}',${i})" title="Save"><i class="bi bi-check-lg"></i></button>
+                    <button class="cd-edit-ic" onclick="startResEdit('${containerId}',${i})" title="Edit"><i class="bi bi-pencil"></i></button>
+                </div>
+            </div>`).join('');
+    }
+
+    function startResEdit(cid, i) {
+        const row = document.getElementById(`${cid}-row-${i}`);
+        const text = row.querySelector('.cd-res-text');
+        const input = row.querySelector('.cd-res-input');
+        const editBtn = row.querySelector('.cd-edit-ic');
+        const saveBtn = document.getElementById(`${cid}-save-${i}`);
+        text.style.display = 'none';
+        input.style.display = 'block';
+        editBtn.style.display = 'none';
+        saveBtn.style.display = 'inline-flex';
+        input.focus();
+        input.select();
+    }
+    function saveResEdit(cid, i) {
+        const row = document.getElementById(`${cid}-row-${i}`);
+        const text = row.querySelector('.cd-res-text');
+        const input = row.querySelector('.cd-res-input');
+        const editBtn = row.querySelector('.cd-edit-ic');
+        const saveBtn = document.getElementById(`${cid}-save-${i}`);
+        const newVal = input.value.trim();
+        if (newVal) text.textContent = newVal;
+        text.style.display = 'block';
+        input.style.display = 'none';
+        editBtn.style.display = 'inline-flex';
+        saveBtn.style.display = 'none';
+    }
+    function cancelResEdit(cid, i) { saveResEdit(cid, i); }
+
+    buildResRows('cdCourses', d.courses, 'bi bi-play-circle-fill', '#0B6BA0');
+    buildResRows('cdBooks',   d.books,   'bi bi-book-fill',        '#f39c12');
+    buildResRows('cdYT',      d.yt,      'bi bi-youtube',          '#e74c3c');
+
+    /* ── Roadmap steps ── */
+    function renderSteps() {
+        document.getElementById('cdStepRows').innerHTML = roadmapSteps.map((s, i) => `
+            <tr id="step-row-${i}">
+                <td style="color:#999;font-weight:500;font-size:12px;white-space:nowrap">Step ${i+1}</td>
+                <td>
+                    <span class="cd-step-title-cell" id="step-txt-${i}">${s}</span>
+                    <input class="cd-step-input" id="step-inp-${i}" value="${s}"
+                        onkeydown="if(event.key==='Enter')saveStepEdit(${i});if(event.key==='Escape')cancelStepEdit(${i})"
+                        onblur="saveStepEdit(${i})">
+                </td>
+                <td>
+                    <div class="cd-step-actions">
+                        <button class="cd-step-ic" onclick="admShowModal('restoreStepModal')" title="Restore"><i class="bi bi-arrow-counterclockwise"></i></button>
+                        <button class="cd-step-ic" onclick="openEditStep(${i})" title="Edit"><i class="bi bi-pencil"></i></button>
+                        <button class="cd-step-ic danger" onclick="openDeleteStep(${i})" title="Delete"><i class="bi bi-trash"></i></button>
+                        <button class="cd-step-ic" onclick="admShowModal('stepSettingsModal')" title="Settings"><i class="bi bi-gear"></i></button>
+                    </div>
+                </td>
+            </tr>`).join('');
+        document.getElementById('cdSteps').textContent = roadmapSteps.length;
+    }
+
+    function openEditStep(i) {
+        editingStepIdx = i;
+        document.getElementById('editStepInput').value = roadmapSteps[i];
+        admShowModal('editStepModal');
+    }
+    function saveEditStep() {
+        const val = document.getElementById('editStepInput').value.trim();
+        if (!val) return;
+        roadmapSteps[editingStepIdx] = val;
+        admCloseModal('editStepModal');
+        renderSteps();
+        showToast('Step updated!', '#0B6BA0');
+    }
+    function saveStepEdit(i) {
+        const inp = document.getElementById(`step-inp-${i}`);
+        if (!inp) return;
+        const val = inp.value.trim();
+        if (val) { roadmapSteps[i] = val; renderSteps(); }
+    }
+    function cancelStepEdit(i) { renderSteps(); }
+
+    function openDeleteStep(i) {
+        deletingStepIdx = i;
+        document.getElementById('delStepName').textContent = '"' + roadmapSteps[i] + '"';
+        admShowModal('deleteStepModal');
+    }
+    function confirmDeleteStep() {
+        if (deletingStepIdx === null) return;
+        roadmapSteps.splice(deletingStepIdx, 1);
+        deletingStepIdx = null;
+        admCloseModal('deleteStepModal');
+        renderSteps();
+        showToast('Step deleted.', '#e74c3c');
+    }
+
+    /* ── Add step ── */
+    function openAddStep() {
+        document.getElementById('addStepForm').style.display = 'block';
+        document.getElementById('newStepInput').value = '';
+        document.getElementById('newStepInput').focus();
+    }
+    function cancelAddStep() {
+        document.getElementById('addStepForm').style.display = 'none';
+    }
+    function confirmAddStep() {
+        const val = document.getElementById('newStepInput').value.trim();
+        if (!val) { document.getElementById('newStepInput').style.borderColor='#e74c3c'; return; }
+        roadmapSteps.push(val);
+        document.getElementById('addStepForm').style.display = 'none';
+        renderSteps();
+        showToast('Step added!', '#27ae60');
+        setTimeout(() => {
+            const rows = document.querySelectorAll('#cdStepRows tr');
+            rows[rows.length-1]?.scrollIntoView({behavior:'smooth'});
+        }, 100);
+    }
+
+    /* ── Update roadmap ── */
+    function updateRoadmap() {
+        showToast('Roadmap updated successfully!', '#0B6BA0');
+        renderSteps();
+    }
+
+    /* ── Toast helper ── */
+    function showToast(msg, color) {
+        const t = document.createElement('div');
+        t.innerHTML = `<i class="bi bi-check-circle-fill" style="margin-right:8px"></i>${msg}`;
+        Object.assign(t.style, {position:'fixed',top:'20px',left:'50%',transform:'translateX(-50%)',background:color,color:'#fff',padding:'11px 22px',borderRadius:'10px',fontSize:'13px',fontWeight:'700',zIndex:'9999',boxShadow:'0 4px 16px rgba(0,0,0,.15)',fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',whiteSpace:'nowrap'});
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 2500);
+    }
+
+    renderSteps();
+    </script>
+</body>
+</html>

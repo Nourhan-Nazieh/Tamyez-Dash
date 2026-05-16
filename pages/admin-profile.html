@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAMYEZ Admin - Profile</title>
+    <link rel="icon" href="../assets/images/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/CSS/style.css">
+</head>
+<body class="cp-body">
+    <!-- Language dropdown overlay -->
+    <div id="langOverlay" onclick="closeLangMenu()" style="display:none;position:fixed;inset:0;z-index:998;"></div>
+    <!-- Language checklist dropdown -->
+    <div id="langMenu" style="display:none;position:fixed;z-index:999;background:#fff;border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,0.14);border:1px solid #f0f0f0;min-width:230px;overflow:hidden;font-family:'Inter',sans-serif;">
+        <div style="padding:10px 0;">
+            <div class="lang-option lang-check-item" onclick="selectLang('English','🇬🇧')" id="lc-English">
+                <span class="lang-check-icon">🇬🇧</span>
+                <span class="lang-check-label">English</span>
+                <i class="bi bi-check2 lang-checkmark" id="chk-English" style="display:none;color:#0B6BA0;margin-left:auto;font-weight:800;"></i>
+            </div>
+            <div class="lang-option lang-check-item" onclick="selectLang('العربية','🇪🇬')" id="lc-Arabic">
+                <span class="lang-check-icon">🇪🇬</span>
+                <span class="lang-check-label">العربية</span>
+                <i class="bi bi-check2 lang-checkmark" id="chk-Arabic" style="display:none;color:#0B6BA0;margin-left:auto;font-weight:800;"></i>
+            </div>
+            <div class="lang-option lang-check-item" onclick="selectLang('Français','🇫🇷')" id="lc-Francais">
+                <span class="lang-check-icon">🇫🇷</span>
+                <span class="lang-check-label">Français</span>
+                <i class="bi bi-check2 lang-checkmark" id="chk-Francais" style="display:none;color:#0B6BA0;margin-left:auto;font-weight:800;"></i>
+            </div>
+            <div class="lang-option lang-check-item" onclick="selectLang('Deutsch','🇩🇪')" id="lc-Deutsch">
+                <span class="lang-check-icon">🇩🇪</span>
+                <span class="lang-check-label">Deutsch</span>
+                <i class="bi bi-check2 lang-checkmark" id="chk-Deutsch" style="display:none;color:#0B6BA0;margin-left:auto;font-weight:800;"></i>
+            </div>
+            <div class="lang-option lang-check-item" onclick="selectLang('Español','🇪🇸')" id="lc-Espanol">
+                <span class="lang-check-icon">🇪🇸</span>
+                <span class="lang-check-label">Español</span>
+                <i class="bi bi-check2 lang-checkmark" id="chk-Espanol" style="display:none;color:#0B6BA0;margin-left:auto;font-weight:800;"></i>
+            </div>
+            <div class="lang-option lang-check-item" onclick="selectLang('Türkçe','🇹🇷')" id="lc-Turkce">
+                <span class="lang-check-icon">🇹🇷</span>
+                <span class="lang-check-label">Türkçe</span>
+                <i class="bi bi-check2 lang-checkmark" id="chk-Turkce" style="display:none;color:#0B6BA0;margin-left:auto;font-weight:800;"></i>
+            </div>
+            <div class="lang-option lang-check-item" onclick="selectLang('Italiano','🇮🇹')" id="lc-Italiano">
+                <span class="lang-check-icon">🇮🇹</span>
+                <span class="lang-check-label">Italiano</span>
+                <i class="bi bi-check2 lang-checkmark" id="chk-Italiano" style="display:none;color:#0B6BA0;margin-left:auto;font-weight:800;"></i>
+            </div>
+            <div class="lang-option lang-check-item" onclick="selectLang('Português','🇵🇹')" id="lc-Portugues">
+                <span class="lang-check-icon">🇵🇹</span>
+                <span class="lang-check-label">Português</span>
+                <i class="bi bi-check2 lang-checkmark" id="chk-Portugues" style="display:none;color:#0B6BA0;margin-left:auto;font-weight:800;"></i>
+            </div>
+            <div class="lang-option lang-check-item" onclick="selectLang('中文','🇨🇳')" id="lc-Chinese">
+                <span class="lang-check-icon">🇨🇳</span>
+                <span class="lang-check-label">中文</span>
+                <i class="bi bi-check2 lang-checkmark" id="chk-Chinese" style="display:none;color:#0B6BA0;margin-left:auto;font-weight:800;"></i>
+            </div>
+            <div class="lang-option lang-check-item" onclick="selectLang('日本語','🇯🇵')" id="lc-Japanese">
+                <span class="lang-check-icon">🇯🇵</span>
+                <span class="lang-check-label">日本語</span>
+                <i class="bi bi-check2 lang-checkmark" id="chk-Japanese" style="display:none;color:#0B6BA0;margin-left:auto;font-weight:800;"></i>
+            </div>
+        </div>
+    </div>
+    <style>
+        .lang-check-item { display:flex !important; align-items:center; gap:10px; }
+        .lang-check-icon { font-size:18px; flex-shrink:0; }
+        .lang-check-label { flex:1; }
+        .lang-option.lang-selected { background:rgba(11,107,160,.06); font-weight:700; color:#0B6BA0; }
+    </style>
+
+    <header class="adm-topnav">
+        <div class="adm-topnav-inner">
+            <a href="../index.html" class="adm-topnav-logo">
+                <img src="../assets/images/logo.png" alt="TAMYEZ">
+                
+            </a>
+            <nav class="adm-topnav-links" style="justify-content:flex-end">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="users.html">Users</a>
+                <a href="careers.html">Careers</a>
+                <a href="roadmaps.html">Roadmaps</a>
+                <a href="quizzes.html">Quizzes</a>
+                <a href="notifications.html">Notifications</a>
+            </nav>
+            <img src="../assets/images/profile.png" class="adm-topnav-avatar" alt="Admin"
+                 onclick="window.location.href='admin-profile.html'" style="cursor:pointer">
+        </div>
+    </header>
+
+    <div class="pf-layout">
+        <aside class="pf-sidebar">
+            <div class="pf-user-block">
+                <img src="../assets/images/profile.png" class="pf-user-avatar" alt="Admin">
+                <div><div class="pf-user-name">Alex Harper</div><div class="pf-user-date">Joined 2022</div></div>
+            </div>
+            <nav class="pf-nav">
+                <a href="admin-profile.html" class="pf-nav-item active"><i class="bi bi-person"></i>Profile</a>
+                <a href="admin-profile-edit.html" class="pf-nav-item"><i class="bi bi-pencil"></i>Edit profile</a>
+                <a href="admin-profile-settings.html" class="pf-nav-item"><i class="bi bi-gear"></i>Settings</a>
+            </nav>
+        </aside>
+
+        <main class="pf-main">
+            <!-- Account -->
+            <div class="pf-section-title">Account</div>
+            <a href="admin-profile-edit.html" class="pf-row-item">
+                <span class="pf-row-label">Email</span>
+                <span class="pf-row-value">alex.harper@tamyez.com</span>
+                <i class="bi bi-chevron-right pf-row-arrow"></i>
+            </a>
+            <a href="admin-profile-settings.html" class="pf-row-item">
+                <span class="pf-row-label">Password</span>
+                <span class="pf-row-value">••••••••</span>
+                <i class="bi bi-chevron-right pf-row-arrow"></i>
+            </a>
+            <a href="../index.html" class="pf-row-item pf-logout">
+                <span class="pf-row-label">Log Out</span>
+                <i class="bi bi-chevron-right pf-row-arrow"></i>
+            </a>
+            <div class="pf-row-item pf-delete" onclick="window.location.href='admin-delete-account.html'" style="cursor:pointer;">
+                <span class="pf-row-label">Delete Account</span>
+                <i class="bi bi-chevron-right pf-row-arrow"></i>
+            </div>
+
+            <!-- Settings -->
+            <div class="pf-section-title">Settings</div>
+            <div class="pf-row-item" id="langRow" onclick="openLangMenu(event)" style="cursor:pointer;position:relative;">
+                <span class="pf-row-label">Language</span>
+                <span class="pf-row-value" id="langVal">English</span>
+                <i class="bi bi-chevron-down pf-row-arrow" id="langArrow"></i>
+            </div>
+            <div class="pf-row-item"><span class="pf-row-label">Privacy</span><i class="bi bi-chevron-right pf-row-arrow"></i></div>
+            <div class="pf-row-item"><span class="pf-row-label">About</span><i class="bi bi-chevron-right pf-row-arrow"></i></div>
+
+            <!-- Support -->
+            <div class="pf-section-title">Support</div>
+            <div class="pf-row-item"><span class="pf-row-label">Help Center</span><i class="bi bi-chevron-right pf-row-arrow"></i></div>
+            <div class="pf-row-item"><span class="pf-row-label">Contact Us</span><i class="bi bi-chevron-right pf-row-arrow"></i></div>
+            <div class="pf-row-item"><span class="pf-row-label">Terms of Service</span><i class="bi bi-chevron-right pf-row-arrow"></i></div>
+            <div class="pf-row-item"><span class="pf-row-label">Privacy Policy</span><i class="bi bi-chevron-right pf-row-arrow"></i></div>
+        </main>
+    </div>
+
+    <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../assets/JS/script.js"></script>
+    
+
+    <script src="../assets/JS/admin-pages.js"></script>
+</body>
+</html>

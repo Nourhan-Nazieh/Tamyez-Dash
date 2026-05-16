@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAMYEZ - Ready for Your Quiz?</title>
+    <link rel="icon" href="../assets/images/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/CSS/style.css">
+</head>
+<body class="cp-body">
+
+    <nav class="cp-nav">
+        <div class="container">
+            <div class="cp-nav-inner">
+                <a href="../index.html">
+                    <img src="../assets/images/logo.png" class="cp-logo" alt="TAMYEZ">
+                </a>
+                <div class="cp-nav-right">
+                    <ul class="cp-nav-links">
+                        <li><a href="career-roadmap.html">Home</a></li>
+                        <li><a href="career-path.html">Career path</a></li>
+                        <li><a href="career-roadmap.html" class="active">Career Roadmap</a></li>
+                        <li><a href="taken-quizzes.html">Taken quizzes</a></li>
+                    </ul>
+                    <img src="../assets/images/profile.png" class="cp-profile-img" alt="Profile" onclick="window.location.href='profile.html'" style="cursor:pointer">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="cp-wrapper">
+        <div class="container">
+            <div class="qs-center-wrap">
+
+                <h1 class="qs-main-title">Ready to Begin Your Quiz?</h1>
+                <p class="qs-main-sub">This quiz will help us determine your level. Please read the instructions carefully before starting.</p>
+
+                <div class="qs-details-card">
+                    <h3 class="qs-details-heading">Quiz Details</h3>
+                    <div class="qs-divider"></div>
+
+                    <div class="qs-detail-row">
+                        <span class="qs-detail-label">Number of Questions</span>
+                        <span class="qs-detail-val">20</span>
+                    </div>
+                    <div class="qs-divider"></div>
+
+                    <div class="qs-detail-row">
+                        <span class="qs-detail-label">Time Limit</span>
+                        <span class="qs-detail-val">30 minutes</span>
+                    </div>
+                    <div class="qs-divider"></div>
+
+                    <div class="qs-detail-row qs-detail-col">
+                        <span class="qs-detail-label">Instructions</span>
+                        <span class="qs-detail-text">Answer honestly and do the best of your ability, and review before submitting.</span>
+                    </div>
+                </div>
+
+                <button class="qs-btn-start-centered" onclick="window.location.href='quiz-questions.html'">
+                    Start Quiz
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../assets/JS/script.js"></script>
+</body>
+</html>

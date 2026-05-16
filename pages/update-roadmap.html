@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAMYEZ Admin - Update Career Roadmap</title>
+    <link rel="icon" href="../assets/images/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/CSS/style.css">
+    <style>
+        .ur-step-card {
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid #e8e8e8;
+            padding: 20px 22px;
+            margin-bottom: 16px;
+        }
+        .ur-step-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+        .ur-step-num {
+            font-weight: 800;
+            font-size: 15px;
+            color: #1A1A1A;
+        }
+        .ur-step-del {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: background .2s;
+        }
+        .ur-step-del:hover { background: rgba(231,76,60,.08); }
+        .ur-step-name-input {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1.5px solid #e8e8e8;
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            margin-bottom: 12px;
+            transition: border-color .2s;
+        }
+        .ur-step-name-input:focus { border-color: #0B6BA0; }
+        .ur-resource-section { margin-bottom: 10px; }
+        .ur-resource-label {
+            font-weight: 700;
+            font-size: 12px;
+            color: #999;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .ur-resource-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f7f9fc;
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #1A1A1A;
+        }
+        .ur-resource-del {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 13px;
+            padding: 2px 4px;
+            border-radius: 4px;
+            transition: color .2s;
+        }
+        .ur-resource-del:hover { color: #e74c3c; }
+        .ur-add-btn {
+            background: none;
+            border: 1.5px dashed #ccc;
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #0B6BA0;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: border-color .2s, background .2s;
+        }
+        .ur-add-btn:hover { border-color: #0B6BA0; background: rgba(11,107,160,.04); }
+        .ur-step-pagination {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin: 20px 0;
+        }
+        .ur-pg-btn {
+            width: 28px; height: 28px;
+            border-radius: 6px;
+            border: 1.5px solid #e8e8e8;
+            background: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px; font-weight: 600; cursor: pointer; color: #666;
+            transition: all .2s;
+        }
+        .ur-pg-btn.active, .ur-pg-btn:hover { background: #0B6BA0; color: #fff; border-color: #0B6BA0; }
+        .ur-pg-btn.disabled { opacity: .4; cursor: not-allowed; }
+        .ur-pg-btn.disabled:hover { background: #fff; color: #666; border-color: #e8e8e8; }
+    </style>
+</head>
+<body class="adm-body">
+
+    <header class="adm-topnav">
+        <div class="adm-topnav-inner">
+            <a href="../index.html" class="adm-topnav-logo">
+                <img src="../assets/images/logo.png" alt="TAMYEZ">
+                
+            </a>
+            <nav class="adm-topnav-links" style="justify-content:flex-end">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="users.html">Users</a>
+                <a href="careers.html">Careers</a>
+                <a href="roadmaps.html" class="active">Roadmaps</a>
+                <a href="quizzes.html">Quizzes</a>
+                <a href="notifications.html">Notifications</a>
+            </nav>
+            <img src="../assets/images/profile.png" class="adm-topnav-avatar" alt="Admin" onclick="window.location.href='admin-profile.html'" style="cursor:pointer">
+        </div>
+    </header>
+
+    <div class="adm-layout">
+        <aside class="adm-sidebar">
+            <div class="adm-sidebar-brand">TAMYEZ Admin</div>
+            <nav class="adm-sidebar-nav">
+                <a href="dashboard.html"><i class="bi bi-house-door"></i>Dashboard</a>
+                <a href="users.html"><i class="bi bi-people"></i>Users</a>
+                <a href="careers.html"><i class="bi bi-briefcase"></i>Careers</a>
+                <a href="quizzes.html"><i class="bi bi-patch-question"></i>Quizzes</a>
+                <a href="notifications.html"><i class="bi bi-bell"></i>Notifications</a>
+                <a href="settings.html"><i class="bi bi-gear"></i>Settings</a>
+            </nav>
+        <div class="adm-signout-wrap">
+            <a href="../index.html" class="adm-signout-link">
+                <i class="bi bi-box-arrow-right"></i>Sign Out
+            </a>
+        </div>
+        </aside>
+
+        <main class="adm-main">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:10px;">
+                <div>
+                    <a href="roadmaps.html" style="display:inline-flex;align-items:center;gap:6px;color:#666;text-decoration:none;font-size:13px;font-weight:600;margin-bottom:6px;"><i class="bi bi-arrow-left"></i> Back</a>
+                    <h2 style="font-weight:800;font-size:20px;color:#1A1A1A;letter-spacing:-.3px;">Update Career Roadmap</h2>
+                    <p id="roadmapSubtitle" style="font-size:13px;color:#999;margin-top:2px;"></p>
+                </div>
+                <button onclick="saveChanges()" style="background:#0B6BA0;color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;box-shadow:0 4px 12px rgba(11,107,160,0.25);">Save Changes</button>
+            </div>
+
+            <!-- Steps container -->
+            <div id="stepsContainer"></div>
+
+            <!-- Pagination -->
+            <div class="ur-step-pagination" id="stepPagination"></div>
+
+            <!-- Add New Step button -->
+            <button onclick="addNewStep()" style="width:100%;padding:12px;border:2px dashed #0B6BA0;border-radius:10px;background:rgba(11,107,160,.04);color:#0B6BA0;font-size:14px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;transition:background .2s;">
+                <i class="bi bi-plus-circle"></i> Add new step
+            </button>
+        </main>
+    </div>
+
+    <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../assets/JS/script.js"></script>
+    <script>
+    const params = new URLSearchParams(window.location.search);
+    const roadmapName = params.get('name') || 'Software Engineering';
+    document.title = 'TAMYEZ Admin - Update ' + roadmapName + ' Roadmap';
+    document.getElementById('roadmapSubtitle').textContent = roadmapName + ' Career Roadmap';
+
+    // Default steps per career
+    const defaultSteps = {
+        'Software Engineering': [
+            { name: 'Introduction to Programming',  courses: ['Programming Fundamentals','Web Basics'], books: ['Clean Code'], youtube: ['Intro to CS Lectures'] },
+            { name: 'Data Structures & Algorithms',  courses: ['DSA Course'], books: ['CLRS Algorithms'], youtube: ['MIT DSA'] },
+            { name: 'Web Development',               courses: ['React Fundamentals','Node.js'], books: ['JavaScript: The Good Parts'], youtube: ['Full Stack Tutorial'] },
+            { name: 'Database Design',               courses: ['SQL Mastery'], books: ['Database System Concepts'], youtube: ['SQL Full Course'] },
+            { name: 'System Design',                 courses: ['System Design Course'], books: ['Designing Data-Intensive Apps'], youtube: ['System Design Primer'] },
+        ],
+        'Data Science': [
+            { name: 'Introduction to Data Analysis', courses: ['Data Analysis Basics','Python for Data'], books: ['Data Science Handbook'], youtube: ['Data Science Tutorials'] },
+            { name: 'Data Visualization Techniques', courses: ['Advanced Visualization'], books: ['Storytelling with Data'], youtube: ['Tableau Full Course'] },
+            { name: 'Machine Learning Fundamentals', courses: ['ML Basics'], books: ['Machine Learning Mastery'], youtube: ['Machine Learning Lectures'] },
+            { name: 'Data Wrangling and Cleaning',   courses: ['Pandas & NumPy'], books: ['Python Data Science'], youtube: ['Pandas Tutorial'] },
+            { name: 'Advanced Data Science Topics',  courses: ['Deep Learning'], books: ['Deep Learning Book'], youtube: ['Deep Learning Specialization'] },
+        ],
+    };
+
+    const steps = defaultSteps[roadmapName] || [
+        { name: 'Step 1 — ' + roadmapName, courses: ['Introduction Course'], books: ['Core Handbook'], youtube: ['Intro Video Series'] },
+        { name: 'Step 2 — Advanced Topics',   courses: ['Advanced Course'],      books: ['Advanced Guide'],   youtube: ['Advanced Lectures'] },
+    ];
+
+    let currentStepPage = 1;
+    const STEPS_PER_PAGE = 2;
+
+    function renderSteps() {
+        const container = document.getElementById('stepsContainer');
+        const start = (currentStepPage - 1) * STEPS_PER_PAGE;
+        const pageSteps = steps.slice(start, start + STEPS_PER_PAGE);
+
+        container.innerHTML = pageSteps.map((step, idx) => {
+            const gi = start + idx;
+            return `
+            <div class="ur-step-card" id="stepCard${gi}">
+                <div class="ur-step-header">
+                    <span class="ur-step-num">Step ${gi + 1}</span>
+                    <button class="ur-step-del" onclick="deleteStep(${gi})"><i class="bi bi-trash"></i> delete step ${gi + 1}</button>
+                </div>
+
+                <div style="margin-bottom:4px;font-size:12px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.5px;">Step Name</div>
+                <input type="text" class="ur-step-name-input" value="${step.name}" id="stepName${gi}" placeholder="Step name...">
+
+                <!-- Step Courses -->
+                <div class="ur-resource-section">
+                    <div class="ur-resource-label">
+                        Step Courses
+                        <button class="ur-add-btn" style="width:auto;padding:3px 10px;font-size:11px;" onclick="addResource(${gi},'course')"><i class="bi bi-plus-lg"></i> Add new course</button>
+                    </div>
+                    <div id="courses${gi}">
+                        ${step.courses.map((c,ci) => `
+                        <div class="ur-resource-item" id="course${gi}_${ci}">
+                            <span><i class="bi bi-play-circle-fill" style="color:#0B6BA0;margin-right:7px;"></i>${c}</span>
+                            <button class="ur-resource-del" onclick="this.closest('.ur-resource-item').remove()"><i class="bi bi-trash"></i></button>
+                        </div>`).join('')}
+                    </div>
+                </div>
+
+                <!-- Step Books -->
+                <div class="ur-resource-section">
+                    <div class="ur-resource-label">
+                        Step Books
+                        <button class="ur-add-btn" style="width:auto;padding:3px 10px;font-size:11px;" onclick="addResource(${gi},'book')"><i class="bi bi-plus-lg"></i> Add new book</button>
+                    </div>
+                    <div id="books${gi}">
+                        ${step.books.map((b,bi) => `
+                        <div class="ur-resource-item" id="book${gi}_${bi}">
+                            <span><i class="bi bi-book-fill" style="color:#f39c12;margin-right:7px;"></i>${b}</span>
+                            <button class="ur-resource-del" onclick="this.closest('.ur-resource-item').remove()"><i class="bi bi-trash"></i></button>
+                        </div>`).join('')}
+                    </div>
+                </div>
+
+                <!-- Step YouTube -->
+                <div class="ur-resource-section">
+                    <div class="ur-resource-label">
+                        Step YouTube Resources
+                        <button class="ur-add-btn" style="width:auto;padding:3px 10px;font-size:11px;" onclick="addResource(${gi},'youtube')"><i class="bi bi-plus-lg"></i> Add new resource</button>
+                    </div>
+                    <div id="yt${gi}">
+                        ${step.youtube.map((y,yi) => `
+                        <div class="ur-resource-item" id="yt${gi}_${yi}">
+                            <span><i class="bi bi-youtube" style="color:#e74c3c;margin-right:7px;"></i>${y}</span>
+                            <button class="ur-resource-del" onclick="this.closest('.ur-resource-item').remove()"><i class="bi bi-trash"></i></button>
+                        </div>`).join('')}
+                    </div>
+                </div>
+
+                <!-- Step Quizzes -->
+                <div class="ur-resource-section">
+                    <div class="ur-resource-label">
+                        Step Quizzes
+                        <button class="ur-add-btn" style="width:auto;padding:3px 10px;font-size:11px;" onclick="addResource(${gi},'quiz')"><i class="bi bi-plus-lg"></i> Add new quiz</button>
+                    </div>
+                    <div id="quizzes${gi}"></div>
+                </div>
+            </div>`;
+        }).join('');
+
+        renderStepPagination();
+    }
+
+    function renderStepPagination() {
+        const total = Math.ceil(steps.length / STEPS_PER_PAGE);
+        const pg = document.getElementById('stepPagination');
+        pg.innerHTML = '';
+
+        const prev = document.createElement('div');
+        prev.className = 'ur-pg-btn' + (currentStepPage===1?' disabled':'');
+        prev.innerHTML = '<i class="bi bi-chevron-left"></i>';
+        prev.onclick = () => { if(currentStepPage>1){currentStepPage--;renderSteps();} };
+        pg.appendChild(prev);
+
+        for(let i=1;i<=total;i++){
+            const btn = document.createElement('div');
+            btn.className = 'ur-pg-btn' + (i===currentStepPage?' active':'');
+            btn.textContent = i;
+            btn.onclick = () => { currentStepPage=i; renderSteps(); };
+            pg.appendChild(btn);
+        }
+
+        const next = document.createElement('div');
+        next.className = 'ur-pg-btn' + (currentStepPage===total?' disabled':'');
+        next.innerHTML = '<i class="bi bi-chevron-right"></i>';
+        next.onclick = () => { if(currentStepPage<total){currentStepPage++;renderSteps();} };
+        pg.appendChild(next);
+    }
+
+    function addNewStep() {
+        steps.push({ name: 'Step ' + (steps.length+1), courses: [], books: [], youtube: [] });
+        currentStepPage = Math.ceil(steps.length / STEPS_PER_PAGE);
+        renderSteps();
+    }
+
+    function deleteStep(idx) {
+        if (steps.length <= 1) { alert('At least one step is required.'); return; }
+        steps.splice(idx, 1);
+        if (currentStepPage > Math.ceil(steps.length/STEPS_PER_PAGE)) currentStepPage--;
+        renderSteps();
+    }
+
+    function addResource(stepIdx, type) {
+        const name = prompt('Enter ' + type + ' name:');
+        if (!name || !name.trim()) return;
+
+        const icons = { course:'bi-play-circle-fill', book:'bi-book-fill', youtube:'bi-youtube', quiz:'bi-patch-question-fill' };
+        const colors = { course:'#0B6BA0', book:'#f39c12', youtube:'#e74c3c', quiz:'#9b59b6' };
+        const containers = { course:`courses${stepIdx}`, book:`books${stepIdx}`, youtube:`yt${stepIdx}`, quiz:`quizzes${stepIdx}` };
+
+        const container = document.getElementById(containers[type]);
+        if (!container) return;
+
+        const div = document.createElement('div');
+        div.className = 'ur-resource-item';
+        div.innerHTML = `<span><i class="bi ${icons[type]}" style="color:${colors[type]};margin-right:7px;"></i>${name.trim()}</span>
+                         <button class="ur-resource-del" onclick="this.closest('.ur-resource-item').remove()"><i class="bi bi-trash"></i></button>`;
+        container.appendChild(div);
+    }
+
+    function saveChanges() {
+        const t = document.createElement('div');
+        t.textContent = 'Roadmap updated successfully ✓';
+        Object.assign(t.style, {position:'fixed',top:'20px',left:'50%',transform:'translateX(-50%)',
+            background:'#27ae60',color:'#fff',padding:'12px 24px',borderRadius:'10px',
+            fontSize:'14px',fontWeight:'700',zIndex:'9999',boxShadow:'0 4px 16px rgba(39,174,96,.3)',
+            fontFamily:"'Inter',sans-serif"});
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 3000);
+    }
+
+    // Init
+    renderSteps();
+    </script>
+</body>
+</html>

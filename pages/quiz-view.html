@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAMYEZ Admin - View Quiz</title>
+    <link rel="icon" href="../assets/images/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/CSS/style.css">
+    <style>
+        .qv-wrap { max-width: 800px; margin: 0 auto; }
+        .qv-header { background: #fff; border-radius: 14px; border: 1px solid #e8e8e8; padding: 22px 26px; margin-bottom: 20px; }
+        .qv-title { font-weight: 800; font-size: 20px; color: #1A1A1A; margin-bottom: 6px; }
+        .qv-meta { display: flex; gap: 20px; flex-wrap: wrap; }
+        .qv-meta-item { font-size: 13px; color: #666; display: flex; align-items: center; gap: 6px; }
+        .qv-meta-item i { color: #0B6BA0; }
+        .qv-badge { background: rgba(11,107,160,0.10); color: #0B6BA0; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+        .qv-q-card { background: #fff; border-radius: 14px; border: 1px solid #e8e8e8; padding: 20px 24px; margin-bottom: 14px; }
+        .qv-q-num { font-size: 11px; font-weight: 700; color: #0B6BA0; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+        .qv-q-text { font-weight: 700; font-size: 15px; color: #1A1A1A; margin-bottom: 16px; line-height: 1.5; }
+        .qv-option { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #e8e8e8; margin-bottom: 8px; font-size: 13px; color: #333; }
+        .qv-option:last-child { margin-bottom: 0; }
+        .qv-option.correct { border-color: #27ae60; background: rgba(39,174,96,0.07); color: #1A1A1A; }
+        .qv-option.correct::after { content: '✓ Correct'; margin-left: auto; font-size: 11px; font-weight: 700; color: #27ae60; }
+        .qv-option-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #d0d5dd; flex-shrink: 0; }
+        .qv-option.correct .qv-option-dot { border-color: #27ae60; background: #27ae60; }
+        .qv-letter { width: 26px; height: 26px; border-radius: 6px; background: #f5f6fa; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; color: #666; flex-shrink: 0; }
+        .qv-option.correct .qv-letter { background: #27ae60; color: #fff; }
+        .qv-back { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border: 1.5px solid #e8e8e8; border-radius: 8px; font-size: 13px; font-weight: 600; color: #666; text-decoration: none; margin-bottom: 18px; }
+        .qv-back:hover { border-color: #0B6BA0; color: #0B6BA0; }
+        .qv-admin-notice { background: rgba(11,107,160,0.06); border: 1.5px solid rgba(11,107,160,0.15); border-radius: 10px; padding: 10px 16px; font-size: 12px; color: #0B6BA0; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    </style>
+</head>
+<body class="adm-body">
+    <header class="adm-topnav">
+        <div class="adm-topnav-inner">
+            <a href="../index.html" class="adm-topnav-logo">
+                <img src="../assets/images/logo.png" alt="TAMYEZ">
+            </a>
+            <nav class="adm-topnav-links" style="justify-content:flex-end">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="users.html">Users</a>
+                <a href="careers.html">Careers</a>
+                <a href="roadmaps.html">Roadmaps</a>
+                <a href="quizzes.html" class="active">Quizzes</a>
+                <a href="notifications.html">Notifications</a>
+            </nav>
+            <img src="../assets/images/profile.png" class="adm-topnav-avatar" alt="Admin" onclick="window.location.href='admin-profile.html'" style="cursor:pointer">
+        </div>
+    </header>
+    <div class="adm-layout">
+        <aside class="adm-sidebar">
+            <div class="adm-sidebar-brand">TAMYEZ Admin</div>
+            <nav class="adm-sidebar-nav">
+                <a href="dashboard.html"><i class="bi bi-house-door"></i>Dashboard</a>
+                <a href="users.html"><i class="bi bi-people"></i>Users</a>
+                <a href="careers.html"><i class="bi bi-briefcase"></i>Careers</a>
+                <a href="roadmaps.html"><i class="bi bi-map"></i>Roadmaps</a>
+                <a href="quizzes.html" class="adm-nav-active"><i class="bi bi-patch-question"></i>Quizzes</a>
+                <a href="notifications.html"><i class="bi bi-bell"></i>Notifications</a>
+                <a href="settings.html"><i class="bi bi-gear"></i>Settings</a>
+            </nav>
+        <div class="adm-signout-wrap">
+            <a href="../index.html" class="adm-signout-link">
+                <i class="bi bi-box-arrow-right"></i>Sign Out
+            </a>
+        </div>
+        </aside>
+        <main class="adm-main">
+            <div class="qv-wrap">
+                <a href="quizzes.html" class="qv-back"><i class="bi bi-arrow-left"></i> Back to Quizzes</a>
+
+                <div class="qv-admin-notice" style="background:rgba(39,174,96,0.06);border-color:rgba(39,174,96,0.2);color:#27ae60;">
+                    <i class="bi bi-pencil-square"></i>
+                    Admin Edit Mode — You can edit questions, options, and correct answers below.
+                    <button onclick="saveAllChanges()" style="margin-left:auto;background:#27ae60;color:#fff;border:none;border-radius:6px;padding:5px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:Inter,sans-serif;">Save All Changes</button>
+                </div>
+
+                <!-- Quiz Header -->
+                <div class="qv-header">
+                    <div class="qv-title" id="qvTitle">Quiz 1: Career Interests</div>
+                    <div style="margin-bottom:12px"><span class="qv-badge" id="qvDetails">Core logic and problem-solving focus</span></div>
+                    <div class="qv-meta">
+                        <div class="qv-meta-item"><i class="bi bi-question-circle"></i><span id="qvCount">20 Questions</span></div>
+                        <div class="qv-meta-item"><i class="bi bi-bar-chart"></i><span id="qvScore">Avg Score: 75%</span></div>
+                    </div>
+                </div>
+
+                <!-- All Questions -->
+                <div id="qvQuestions"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script>
+    const params  = new URLSearchParams(window.location.search);
+    const qTitle  = params.get('quiz')    || 'Quiz 1: Career Interests';
+    const qDetail = params.get('details') || 'Core logic and problem-solving focus';
+    const qCount  = parseInt(params.get('questions')) || 20;
+    const qScore  = params.get('score')   || '75';
+
+    document.getElementById('qvTitle').textContent   = qTitle;
+    document.getElementById('qvDetails').textContent = qDetail;
+    document.getElementById('qvCount').textContent   = qCount + ' Questions';
+    document.getElementById('qvScore').textContent   = 'Avg Score: ' + qScore + '%';
+    document.title = 'TAMYEZ Admin - ' + qTitle;
+
+    // Question bank — realistic questions for each quiz type
+    const BANKS = {
+        'Career Interests': [
+            { q: 'Which of the following best describes your preferred work style?', opts: ['Working independently on focused tasks','Collaborating in team projects','Managing and leading a team','Advising and consulting others'], correct: 0 },
+            { q: 'What type of problems do you enjoy solving most?', opts: ['Analytical and data-driven problems','Creative and design challenges','People and communication issues','Technical and engineering problems'], correct: 0 },
+            { q: 'In a work environment, you feel most motivated when:', opts: ['Given clear structure and guidelines','Allowed creative freedom','Recognized for your achievements','Working in a fast-paced environment'], correct: 2 },
+            { q: 'Which skill do you consider your strongest?', opts: ['Critical thinking','Communication','Leadership','Technical expertise'], correct: 0 },
+            { q: 'Your ideal career environment would be:', opts: ['A startup with rapid growth','A large established corporation','A non-profit or social impact org','A research or academic setting'], correct: 0 },
+        ],
+        'Aptitude Test': [
+            { q: 'If a dataset has values [2, 4, 6, 8, 10], what is the mean?', opts: ['5','6','7','8'], correct: 1 },
+            { q: 'Which chart type is best for showing trends over time?', opts: ['Pie chart','Bar chart','Line chart','Scatter plot'], correct: 2 },
+            { q: 'What does SQL stand for?', opts: ['Simple Query Language','Structured Query Language','Standard Query Logic','System Query Language'], correct: 1 },
+            { q: 'Which of the following is a measure of data spread?', opts: ['Mean','Median','Standard deviation','Mode'], correct: 2 },
+            { q: 'In data analysis, "outlier" refers to:', opts: ['The most common value','A value far from others','The middle value','The average value'], correct: 1 },
+        ],
+        'Personality Assessment': [
+            { q: 'When facing a conflict at work, you typically:', opts: ['Address it directly and immediately','Seek compromise and middle ground','Avoid conflict when possible','Involve a neutral third party'], correct: 1 },
+            { q: 'How do you approach a new challenging project?', opts: ['Jump in and figure it out as you go','Plan thoroughly before starting','Seek guidance from others first','Break it into small manageable parts'], correct: 3 },
+            { q: 'Your colleagues would describe you as:', opts: ['Detail-oriented and precise','Creative and innovative','Empathetic and supportive','Strategic and goal-focused'], correct: 0 },
+            { q: 'When receiving critical feedback, you:', opts: ['Feel defensive initially','Welcome it and use it to improve','Ask for specific examples','Share your perspective first'], correct: 1 },
+            { q: 'In a group decision-making scenario, you tend to:', opts: ['Take charge and lead the discussion','Listen and support others\' ideas','Analyze all options before deciding','Build consensus among the group'], correct: 2 },
+        ],
+        'Skills Evaluation': [
+            { q: 'Which digital marketing channel typically has the highest ROI?', opts: ['Social media advertising','Email marketing','Pay-per-click advertising','Influencer marketing'], correct: 1 },
+            { q: 'What is the primary goal of SEO?', opts: ['Increase paid traffic','Improve organic search rankings','Run social media campaigns','Create email campaigns'], correct: 1 },
+            { q: 'A/B testing is used to:', opts: ['Test two versions of content','Analyze competitor data','Track user behavior','Measure email open rates'], correct: 0 },
+            { q: 'Which metric measures the percentage of visitors who take a desired action?', opts: ['Bounce rate','Click-through rate','Conversion rate','Engagement rate'], correct: 2 },
+            { q: 'Content marketing primarily aims to:', opts: ['Drive immediate sales','Build brand awareness and trust','Generate paid leads','Improve technical SEO'], correct: 1 },
+        ],
+        'Knowledge Check': [
+            { q: 'What does ROI stand for in finance?', opts: ['Return on Investment','Rate of Inflation','Revenue Over Income','Risk of Investment'], correct: 0 },
+            { q: 'Which financial statement shows a company\'s assets and liabilities?', opts: ['Income statement','Cash flow statement','Balance sheet','Profit & loss report'], correct: 2 },
+            { q: 'Diversification in investing means:', opts: ['Putting all funds in one stock','Spreading investments across assets','Investing only in bonds','Keeping money in savings only'], correct: 1 },
+            { q: 'What is compound interest?', opts: ['Interest paid only on principal','Interest paid on principal and accumulated interest','A fixed monthly payment','Annual interest rate only'], correct: 1 },
+            { q: 'A bull market refers to:', opts: ['Declining stock prices','Rising stock prices','Stable commodity prices','High inflation period'], correct: 1 },
+        ],
+    };
+
+    // Find matching bank
+    function getBank(title) {
+        for (const key of Object.keys(BANKS)) {
+            if (title.toLowerCase().includes(key.toLowerCase())) return BANKS[key];
+        }
+        return BANKS['Career Interests'];
+    }
+
+    const bank = getBank(qTitle);
+    // Repeat/trim to match question count
+    const questions = [];
+    for (let i = 0; i < qCount; i++) {
+        questions.push(bank[i % bank.length]);
+    }
+
+    const letters = ['A','B','C','D','E'];
+    const container = document.getElementById('qvQuestions');
+    container.innerHTML = questions.map((q, qi) => `
+        <div class="qv-q-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                <div class="qv-q-num">Question ${qi + 1} of ${questions.length}</div>
+                <button onclick="deleteQuestion(${qi})" style="background:none;border:none;color:#e74c3c;cursor:pointer;font-size:13px;font-weight:600;font-family:Inter,sans-serif;display:flex;align-items:center;gap:4px;opacity:.8;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.8">
+                    <i class="bi bi-trash"></i> Delete
+                </button>
+            </div>
+            <div style="margin-bottom:12px;">
+                <label style="font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:5px;">Question Text</label>
+                <textarea class="qv-edit-input" id="qText_${qi}" style="width:100%;padding:9px 12px;border:1.5px solid #e8e8e8;border-radius:8px;font-size:14px;font-weight:600;font-family:Inter,sans-serif;color:#1A1A1A;resize:vertical;min-height:60px;outline:none;transition:border-color .2s;" onfocus="this.style.borderColor='#0B6BA0'" onblur="this.style.borderColor='#e8e8e8'">${q.q}</textarea>
+            </div>
+            <div style="margin-bottom:6px;">
+                <label style="font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:8px;">Options <span style="font-weight:400;text-transform:none;letter-spacing:0;">(click radio to mark correct answer)</span></label>
+                ${q.opts.map((opt, oi) => `
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                    <input type="radio" name="correct_${qi}" value="${oi}" ${oi === q.correct ? 'checked' : ''} style="accent-color:#27ae60;width:16px;height:16px;cursor:pointer;" title="Mark as correct answer">
+                    <div class="qv-letter" style="${oi === q.correct ? 'background:#27ae60;color:#fff;' : ''}">${letters[oi]}</div>
+                    <input type="text" value="${opt}" style="flex:1;padding:8px 12px;border:1.5px solid #e8e8e8;border-radius:8px;font-size:13px;font-family:Inter,sans-serif;color:#1A1A1A;outline:none;transition:border-color .2s;${oi === q.correct ? 'border-color:#27ae60;background:rgba(39,174,96,0.05);' : ''}" onfocus="this.style.borderColor='#0B6BA0'" onblur="this.style.borderColor='#e8e8e8'">
+                </div>`).join('')}
+            </div>
+        </div>
+    `).join('');
+
+    // Add "Add Question" button at bottom
+    container.insertAdjacentHTML('beforeend', `
+        <button onclick="addQuestion()" style="width:100%;padding:12px;border:2px dashed #0B6BA0;border-radius:10px;background:rgba(11,107,160,.04);color:#0B6BA0;font-size:14px;font-weight:700;cursor:pointer;font-family:Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s;margin-top:4px;">
+            <i class="bi bi-plus-circle"></i> Add New Question
+        </button>
+    `);
+
+    // Delete confirm modal
+    let pendingDeleteIdx = null;
+
+    function deleteQuestion(qi) {
+        pendingDeleteIdx = qi;
+        document.getElementById('delQName').textContent = 'Question ' + (qi + 1);
+        document.getElementById('delQModal').style.display = 'flex';
+    }
+    function closeDelQ() {
+        document.getElementById('delQModal').style.display = 'none';
+        pendingDeleteIdx = null;
+    }
+    function confirmDelQ() {
+        if (pendingDeleteIdx === null) return;
+        questions.splice(pendingDeleteIdx, 1);
+        closeDelQ();
+        reRenderQuestions();
+    }
+
+    function addQuestion() {
+        // Show inline add form
+        document.getElementById('addQPanel').style.display = 'block';
+        document.getElementById('newQText').value = '';
+        document.getElementById('newOpt0').value = '';
+        document.getElementById('newOpt1').value = '';
+        document.getElementById('newOpt2').value = '';
+        document.getElementById('newOpt3').value = '';
+        document.querySelector('input[name="newCorrect"]').checked = true;
+        document.getElementById('addQPanel').scrollIntoView({behavior:'smooth'});
+    }
+    function cancelAddQ() {
+        document.getElementById('addQPanel').style.display = 'none';
+    }
+    function submitNewQ() {
+        const qText = document.getElementById('newQText').value.trim();
+        const opts  = ['newOpt0','newOpt1','newOpt2','newOpt3'].map(id => document.getElementById(id).value.trim());
+        const correct = parseInt(document.querySelector('input[name="newCorrect"]:checked')?.value || '0');
+        const errEl  = document.getElementById('addQErr');
+
+        if (!qText)             { errEl.textContent='Question text is required.'; errEl.style.display='block'; return; }
+        if (opts.some(o => !o)) { errEl.textContent='All 4 options are required.'; errEl.style.display='block'; return; }
+        errEl.style.display='none';
+
+        questions.push({ q: qText, opts: opts, correct: correct });
+        document.getElementById('addQPanel').style.display = 'none';
+        reRenderQuestions();
+        setTimeout(() => {
+            const cards = document.querySelectorAll('.qv-q-card');
+            if (cards.length) cards[cards.length-1].scrollIntoView({behavior:'smooth'});
+        }, 100);
+    }
+
+    function reRenderQuestions() {
+        // Re-run the render
+        container.innerHTML = '';
+        eval(document.getElementById('renderScript').textContent);
+    }
+
+    function saveAllChanges() {
+        setTimeout(() => window.location.href = "quizzes.html", 1800);
+        const t = document.createElement('div');
+        t.textContent = 'Quiz saved successfully ✓';
+        Object.assign(t.style, {position:'fixed',top:'20px',left:'50%',transform:'translateX(-50%)',background:'#27ae60',color:'#fff',padding:'12px 24px',borderRadius:'10px',fontSize:'14px',fontWeight:'700',zIndex:'9999',boxShadow:'0 4px 16px rgba(39,174,96,.3)',fontFamily:"'Inter',sans-serif"});
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 2500);
+    }
+    </script>
+
+    <!-- Delete Question Confirm Modal -->
+    <div id="delQModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1001;align-items:center;justify-content:center;">
+        <div style="background:#fff;border-radius:16px;padding:28px 26px;max-width:400px;width:90%;box-shadow:0 16px 48px rgba(0,0,0,.14);">
+            <h3 style="font-weight:800;font-size:17px;color:#1A1A1A;margin-bottom:8px;">Delete Question?</h3>
+            <p style="font-size:13px;color:#666;margin-bottom:6px;">Are you sure you want to delete <strong id="delQName"></strong>?</p>
+            <p style="font-size:12px;color:#e74c3c;font-weight:600;margin-bottom:20px;">This action cannot be undone.</p>
+            <div style="display:flex;gap:10px;justify-content:flex-end;">
+                <button onclick="closeDelQ()" style="padding:9px 20px;border:1.5px solid #e8e8e8;border-radius:8px;background:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;">Cancel</button>
+                <button onclick="confirmDelQ()" style="padding:9px 20px;background:#e74c3c;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add New Question Panel -->
+    <div id="addQPanel" style="display:none;background:#fff;border-radius:14px;border:2px solid #0B6BA0;padding:24px;margin-top:16px;max-width:800px;margin-left:auto;margin-right:auto;">
+        <h4 style="font-weight:800;font-size:16px;color:#1A1A1A;margin-bottom:18px;"><i class="bi bi-plus-circle me-2" style="color:#0B6BA0;"></i>Add New Question</h4>
+
+        <div style="margin-bottom:14px;">
+            <label style="font-size:12px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:6px;">Question Text</label>
+            <textarea id="newQText" rows="2" placeholder="Enter your question here..." style="width:100%;padding:10px 12px;border:1.5px solid #e8e8e8;border-radius:8px;font-size:14px;font-family:Inter,sans-serif;color:#1A1A1A;resize:vertical;outline:none;" onfocus="this.style.borderColor='#0B6BA0'" onblur="this.style.borderColor='#e8e8e8'"></textarea>
+        </div>
+
+        <label style="font-size:12px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:8px;">Options <span style="font-weight:400;text-transform:none;">(radio = correct answer)</span></label>
+
+        <div id="newOptsWrap">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                <input type="radio" name="newCorrect" value="0" checked style="accent-color:#27ae60;width:16px;height:16px;cursor:pointer;">
+                <div style="width:26px;height:26px;border-radius:6px;background:#f5f6fa;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#666;flex-shrink:0;">A</div>
+                <input type="text" id="newOpt0" placeholder="Option A" style="flex:1;padding:8px 12px;border:1.5px solid #e8e8e8;border-radius:8px;font-size:13px;font-family:Inter,sans-serif;outline:none;" onfocus="this.style.borderColor='#0B6BA0'" onblur="this.style.borderColor='#e8e8e8'">
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                <input type="radio" name="newCorrect" value="1" style="accent-color:#27ae60;width:16px;height:16px;cursor:pointer;">
+                <div style="width:26px;height:26px;border-radius:6px;background:#f5f6fa;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#666;flex-shrink:0;">B</div>
+                <input type="text" id="newOpt1" placeholder="Option B" style="flex:1;padding:8px 12px;border:1.5px solid #e8e8e8;border-radius:8px;font-size:13px;font-family:Inter,sans-serif;outline:none;" onfocus="this.style.borderColor='#0B6BA0'" onblur="this.style.borderColor='#e8e8e8'">
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                <input type="radio" name="newCorrect" value="2" style="accent-color:#27ae60;width:16px;height:16px;cursor:pointer;">
+                <div style="width:26px;height:26px;border-radius:6px;background:#f5f6fa;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#666;flex-shrink:0;">C</div>
+                <input type="text" id="newOpt2" placeholder="Option C" style="flex:1;padding:8px 12px;border:1.5px solid #e8e8e8;border-radius:8px;font-size:13px;font-family:Inter,sans-serif;outline:none;" onfocus="this.style.borderColor='#0B6BA0'" onblur="this.style.borderColor='#e8e8e8'">
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+                <input type="radio" name="newCorrect" value="3" style="accent-color:#27ae60;width:16px;height:16px;cursor:pointer;">
+                <div style="width:26px;height:26px;border-radius:6px;background:#f5f6fa;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:#666;flex-shrink:0;">D</div>
+                <input type="text" id="newOpt3" placeholder="Option D" style="flex:1;padding:8px 12px;border:1.5px solid #e8e8e8;border-radius:8px;font-size:13px;font-family:Inter,sans-serif;outline:none;" onfocus="this.style.borderColor='#0B6BA0'" onblur="this.style.borderColor='#e8e8e8'">
+            </div>
+        </div>
+
+        <div id="addQErr" style="display:none;color:#e74c3c;font-size:12px;font-weight:600;margin-bottom:10px;"></div>
+
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+            <button onclick="cancelAddQ()" style="padding:9px 20px;border:1.5px solid #e8e8e8;border-radius:8px;background:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;">Cancel</button>
+            <button onclick="submitNewQ()" style="padding:9px 22px;background:#0B6BA0;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;">Add Question</button>
+        </div>
+    </div>
+
+</body>
+</html>

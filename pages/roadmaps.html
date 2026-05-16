@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAMYEZ Admin - Roadmaps</title>
+    <link rel="icon" href="../assets/images/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/CSS/style.css">
+</head>
+<body class="adm-body">
+    <header class="adm-topnav">
+        <div class="adm-topnav-inner">
+            <a href="../index.html" class="adm-topnav-logo">
+                <img src="../assets/images/logo.png" alt="TAMYEZ">
+            </a>
+            <nav class="adm-topnav-links" style="justify-content:flex-end">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="users.html">Users</a>
+                <a href="careers.html">Careers</a>
+                <a href="roadmaps.html" class="active">Roadmaps</a>
+                <a href="quizzes.html">Quizzes</a>
+                <a href="notifications.html">Notifications</a>
+            </nav>
+            <img src="../assets/images/profile.png" class="adm-topnav-avatar" alt="Admin" onclick="window.location.href='admin-profile.html'" style="cursor:pointer">
+        </div>
+    </header>
+    <div class="adm-layout">
+        <aside class="adm-sidebar">
+            <div class="adm-sidebar-brand">TAMYEZ Admin</div>
+            <nav class="adm-sidebar-nav">
+                <a href="dashboard.html"><i class="bi bi-house-door"></i>Dashboard</a>
+                <a href="users.html"><i class="bi bi-people"></i>Users</a>
+                <a href="careers.html"><i class="bi bi-briefcase"></i>Careers</a>
+                <a href="quizzes.html"><i class="bi bi-patch-question"></i>Quizzes</a>
+                <a href="notifications.html"><i class="bi bi-bell"></i>Notifications</a>
+                <a href="settings.html"><i class="bi bi-gear"></i>Settings</a>
+            </nav>
+        <div class="adm-signout-wrap">
+            <a href="../index.html" class="adm-signout-link">
+                <i class="bi bi-box-arrow-right"></i>Sign Out
+            </a>
+        </div>
+        </aside>
+        <main class="adm-main">
+            <h1 class="adm-page-title">Roadmaps Management</h1>
+            <div class="adm-table-card">
+                <div class="adm-table-header">
+                    <h3>All Roadmaps</h3>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <input class="adm-search" id="rmSearch" placeholder="Search users..." oninput="filterRm()">
+                        <select class="adm-select" id="rmFilter" onchange="filterRm()">
+                            <option value="">Status</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Business">Business</option>
+                            <option value="Creative">Creative</option>
+                        </select>
+                        <button class="adm-btn-add" onclick="admShowModal('addRM')"><i class="bi bi-plus-lg me-1"></i>Add New Roadmap</button>
+                    </div>
+                </div>
+                <div style="overflow-x:auto">
+                    <table class="adm-table">
+                        <thead>
+                            <tr><th>Roadmap Title</th><th>Career Path</th><th>Total Steps</th><th>Description</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody id="rmBody"></tbody>
+                    </table>
+                </div>
+                <div class="adm-pagination" id="rmPg" style="justify-content:center"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Roadmap Modal -->
+    <div class="adm-modal-overlay" id="addRM">
+        <div class="adm-modal">
+            <h3>Add New Roadmap</h3>
+            <label>Roadmap Title</label><input type="text" placeholder="Enter roadmap title">
+            <label style="margin-top:10px">Career Path</label>
+            <select><option>Technology</option><option>Business</option><option>Creative</option></select>
+            <label style="margin-top:10px">Description</label>
+            <textarea placeholder="Brief description" style="resize:vertical;min-height:70px;width:100%;border:1.5px solid #e8e8e8;border-radius:10px;padding:10px;font-family:'Inter',sans-serif;font-size:13px"></textarea>
+            <div class="adm-modal-btns">
+                <button class="adm-btn-cancel" onclick="admCloseModal('addRM')">Cancel</button>
+                <button class="adm-btn-confirm" onclick="admCloseModal('addRM')">Add</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../assets/JS/script.js"></script>
+    <script>
+    const PER = 5;
+    let pg = 1;
+    const ALL = [
+        {title:'Roadmap 1: Software Engineering', career:'Technology', steps:10, desc:'Full-stack development path',     name:'Software Engineering'},
+        {title:'Roadmap 2: Product Management',   career:'Business',   steps:8,  desc:'Strategic product mastery',      name:'Product Management'},
+        {title:'Roadmap 3: Data Science',         career:'Technology', steps:12, desc:'Data analysis and modeling',     name:'Data Science'},
+        {title:'Roadmap 4: Marketing',            career:'Business',   steps:6,  desc:'Strategic marketing mastery',    name:'Marketing'},
+        {title:'Roadmap 5: Design',               career:'Creative',   steps:9,  desc:'User-centered design principles',name:'UX/UI Design'},
+        {title:'Roadmap 6: Sales',                career:'Business',   steps:7,  desc:'Sales excellence program',       name:'Sales'},
+        {title:'Roadmap 7: Finance',              career:'Business',   steps:8,  desc:'Financial analysis mastery',     name:'Finance'},
+        {title:'Roadmap 8: Legal',                career:'Business',   steps:6,  desc:'Legal fundamentals path',        name:'Legal'},
+        {title:'Roadmap 9: Healthcare',           career:'Creative',   steps:10, desc:'Healthcare professional path',   name:'Healthcare'},
+        {title:'Roadmap 10: Education',           career:'Creative',   steps:8,  desc:'Teaching and learning path',     name:'Education'},
+        {title:'Roadmap 11: Engineering',         career:'Technology', steps:12, desc:'Core engineering fundamentals',  name:'Engineering'},
+        {title:'Roadmap 12: Architecture',        career:'Creative',   steps:9,  desc:'Design and build structures',    name:'Architecture'},
+    ];
+    let filtered = [...ALL];
+
+    function render() {
+        const start = (pg-1)*PER;
+        const page  = filtered.slice(start, start+PER);
+        document.getElementById('rmBody').innerHTML = page.map(r => `
+            <tr>
+                <td><strong>${r.title}</strong></td>
+                <td style="color:#666">${r.career}</td>
+                <td style="color:#666">${r.steps}</td>
+                <td style="color:#555;font-size:12px">${r.desc}</td>
+                <td>
+                    <a href="update-roadmap.html?name=${encodeURIComponent(r.name)}" class="adm-act" style="text-decoration:none">Edit Roadmap</a>
+                    <span style="color:#ddd"> | </span>
+                    <a href="dash-career-roadmap.html?name=${encodeURIComponent(r.name)}" class="adm-act" style="text-decoration:none">View Details</a>
+                </td>
+            </tr>`).join('');
+    }
+
+    function renderPg() {
+        const total = Math.ceil(filtered.length/PER);
+        const el = document.getElementById('rmPg');
+        el.innerHTML = '';
+
+        const prev = document.createElement('div');
+        prev.className = 'adm-pg-btn';
+        prev.innerHTML = '<i class="bi bi-chevron-left"></i>';
+        prev.style.opacity = pg===1 ? '0.4' : '1';
+        prev.onclick = () => { if(pg>1){pg--;render();renderPg();} };
+        el.appendChild(prev);
+
+        for(let i=1;i<=total;i++){
+            const b = document.createElement('div');
+            b.className = 'adm-pg-btn'+(i===pg?' active':'');
+            b.textContent = i;
+            b.onclick = ()=>{pg=i;render();renderPg();};
+            el.appendChild(b);
+        }
+
+        const next = document.createElement('div');
+        next.className = 'adm-pg-btn';
+        next.innerHTML = '<i class="bi bi-chevron-right"></i>';
+        next.style.opacity = pg===total ? '0.4' : '1';
+        next.onclick = () => { if(pg<total){pg++;render();renderPg();} };
+        el.appendChild(next);
+    }
+
+    function filterRm() {
+        const q = document.getElementById('rmSearch').value.toLowerCase();
+        const s = document.getElementById('rmFilter').value;
+        filtered = ALL.filter(r=>(!q||r.title.toLowerCase().includes(q))&&(!s||r.career===s));
+        pg=1; render(); renderPg();
+    }
+
+    render(); renderPg();
+    </script>
+</body>
+</html>

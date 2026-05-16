@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAMYEZ Admin - Update Career Path</title>
+    <link rel="icon" href="../assets/images/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/CSS/style.css">
+    <style>
+        /* Two-column layout: left=form, right=action buttons (Figma style) */
+        .uc-layout { display: block; }
+        .uc-label { display:block; font-size:12px; font-weight:600; color:#1A1A1A; margin-bottom:6px; }
+        .uc-card { background:#fff; border-radius:12px; border:1px solid #e8e8e8; padding:18px 20px; margin-bottom:14px; }
+        .uc-input { width:100%; border:1.5px solid #e8e8e8; border-radius:10px; padding:9px 12px; font-family:'Inter',sans-serif; font-size:13px; color:#1A1A1A; outline:none; transition:border .2s; }
+        .uc-input:focus { border-color:#0B6BA0; box-shadow:0 0 0 3px rgba(11,107,160,.08); }
+        textarea.uc-input { resize:vertical; min-height:90px; }
+        /* Career image — full width inside card */
+        .uc-img-wrap { position:relative; width:100%; height:200px; border-radius:10px; overflow:hidden; cursor:pointer; }
+        .uc-img-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+        .uc-img-overlay { position:absolute; inset:0; background:rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity .2s; }
+        .uc-img-wrap:hover .uc-img-overlay { opacity:1; }
+        .uc-img-overlay span { color:#fff; font-size:13px; font-weight:700; display:flex; align-items:center; gap:7px; background:rgba(0,0,0,.35); padding:8px 16px; border-radius:8px; }
+        /* Section headers inside card */
+        .uc-sec-hd { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; font-weight:700; font-size:13px; color:#1A1A1A; }
+        .uc-sec-sub { font-size:11px; font-weight:700; color:#999; margin-bottom:8px; }
+        /* Resource rows (editable) */
+        .uc-res-row { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+        .uc-res-input { flex:1; border:1.5px solid #e8e8e8; border-radius:10px; padding:7px 11px; font-family:'Inter',sans-serif; font-size:13px; outline:none; transition:border .2s; background:#fafafa; }
+        .uc-res-input:focus { border-color:#0B6BA0; background:#fff; }
+        .uc-del-btn { background:none; border:none; color:#e74c3c; cursor:pointer; font-size:15px; flex-shrink:0; }
+        .uc-del-btn:hover { color:#c0392b; }
+        /* Right column action buttons */
+        .uc-right { position:sticky; top:80px; }
+        .uc-action-btn { width:100%; padding:9px 14px; border-radius:10px; font-size:13px; font-weight:700; font-family:'Inter',sans-serif; cursor:pointer; border:1.5px solid; margin-bottom:8px; transition:all .2s; display:block; text-align:center; }
+        .uc-btn-blue { background:#0B6BA0; color:#fff; border-color:#0B6BA0; }
+        .uc-btn-blue:hover { background:#0d83c4; }
+        .uc-btn-grey { background:#fff; color:#555; border-color:#e0e0e0; }
+        .uc-btn-grey:hover { border-color:#0B6BA0; color:#0B6BA0; }
+        .uc-btn-red  { background:#fff; color:#e74c3c; border-color:rgba(231,76,60,.3); }
+        .uc-btn-red:hover { background:rgba(231,76,60,.04); }
+        /* Bottom buttons (Back + Save Changes) */
+        .uc-footer { display:flex; align-items:center; justify-content:space-between; margin-top:8px; padding-top:4px; }
+        .uc-back-btn { padding:9px 20px; border:1.5px solid #e8e8e8; border-radius:8px; font-size:13px; font-weight:600; color:#666; background:#fff; cursor:pointer; font-family:'Inter',sans-serif; }
+        .uc-back-btn:hover { border-color:#0B6BA0; color:#0B6BA0; }
+        .uc-save-btn { background:#0B6BA0; color:#fff; border:none; border-radius:10px; padding:9px 24px; font-weight:700; font-size:13px; font-family:'Inter',sans-serif; cursor:pointer; box-shadow:0 4px 14px rgba(11,107,160,.25); }
+        .uc-save-btn:hover { background:#0d83c4; }
+        @media(max-width:900px) { .uc-layout { grid-template-columns:1fr; } .uc-right { position:static; } }
+    </style>
+</head>
+<body class="adm-body">
+    <header class="adm-topnav">
+        <div class="adm-topnav-inner">
+            <a href="../index.html" class="adm-topnav-logo"><img src="../assets/images/logo.png" alt="TAMYEZ"></a>
+            <nav class="adm-topnav-links" style="justify-content:flex-end">
+                <a href="dashboard.html">Dashboard</a><a href="users.html">Users</a>
+                <a href="careers.html" class="active">Careers</a><a href="roadmaps.html">Roadmaps</a>
+                <a href="quizzes.html">Quizzes</a><a href="notifications.html">Notifications</a>
+            </nav>
+            <img src="../assets/images/profile.png" class="adm-topnav-avatar" alt="Admin" onclick="window.location.href='admin-profile.html'" style="cursor:pointer">
+        </div>
+    </header>
+    <div class="adm-layout">
+        <aside class="adm-sidebar">
+            <div class="adm-sidebar-brand">TAMYEZ Admin</div>
+            <nav class="adm-sidebar-nav">
+                <a href="dashboard.html"><i class="bi bi-house-door"></i>Dashboard</a>
+                <a href="users.html"><i class="bi bi-people"></i>Users</a>
+                <a href="careers.html" class="adm-nav-active"><i class="bi bi-briefcase"></i>Careers</a>
+                <a href="roadmaps.html"><i class="bi bi-map"></i>Roadmaps</a>
+                <a href="quizzes.html"><i class="bi bi-patch-question"></i>Quizzes</a>
+                <a href="notifications.html"><i class="bi bi-bell"></i>Notifications</a>
+                <a href="settings.html"><i class="bi bi-gear"></i>Settings</a>
+            </nav>
+            <div class="adm-signout-wrap">
+                <a href="../index.html" class="adm-signout-link"><i class="bi bi-box-arrow-right"></i>Sign Out</a>
+            </div>
+        </aside>
+
+        <main class="adm-main">
+            <!-- Back link -->
+            <div style="margin-bottom:16px">
+                <a href="javascript:history.back()" style="color:#0B6BA0;font-size:13px;font-weight:600;text-decoration:none"><i class="bi bi-arrow-left me-1"></i>Back</a>
+            </div>
+
+            <!-- Two-column: left=form, right=action buttons -->
+            <div class="uc-layout">
+
+                <!-- LEFT: all the form content -->
+                <div>
+                    <h2 style="font-weight:800;font-size:20px;color:#1A1A1A;margin-bottom:18px">Update Career Path</h2>
+
+                    <!-- Career Name -->
+                    <div class="uc-card">
+                        <label class="uc-label">Career Name</label>
+                        <input class="uc-input" type="text" id="ucName" placeholder="Data Science specialist...">
+                    </div>
+
+                    <!-- Career Image — full width -->
+                    <div class="uc-card">
+                        <label class="uc-label" style="margin-bottom:10px">Career Image</label>
+                        <div class="uc-img-wrap" onclick="document.getElementById('ucImgInput').click()">
+                            <img id="ucImgPreview" src="../assets/images/update career path.png" alt="Career">
+                            <div class="uc-img-overlay">
+                                <span><i class="bi bi-cloud-upload"></i> Upload Image</span>
+                            </div>
+                        </div>
+                        <input type="file" id="ucImgInput" accept="image/*" style="display:none" onchange="previewImg(this)">
+                    </div>
+
+                    <!-- Career details -->
+                    <div class="uc-card">
+                        <label class="uc-label">Career details</label>
+                        <textarea class="uc-input" id="ucDesc"></textarea>
+                    </div>
+
+                    <!-- Courses -->
+                    <div class="uc-card">
+                        <div class="uc-sec-hd">
+                            Courses
+                            <a href="add-course.html" class="adm-btn-add" style="font-size:11px;padding:4px 10px"><i class="bi bi-plus-lg me-1"></i>Add new course</a>
+                        </div>
+                        <div class="uc-sec-sub">Courses</div>
+                        <div id="ucCourses"></div>
+                    </div>
+
+                    <!-- Books -->
+                    <div class="uc-card">
+                        <div class="uc-sec-hd">
+                            Books
+                            <a href="add-book.html" class="adm-btn-add" style="font-size:11px;padding:4px 10px"><i class="bi bi-plus-lg me-1"></i>Add new book</a>
+                        </div>
+                        <div class="uc-sec-sub">Books</div>
+                        <div id="ucBooks"></div>
+                    </div>
+
+                    <!-- YouTube -->
+                    <div class="uc-card">
+                        <div class="uc-sec-hd">
+                            YouTube Resources
+                            <a href="add-resource.html" class="adm-btn-add" style="font-size:11px;padding:4px 10px"><i class="bi bi-plus-lg me-1"></i>Add new resource</a>
+                        </div>
+                        <div class="uc-sec-sub">YouTube Resources</div>
+                        <div id="ucYT"></div>
+                    </div>
+
+                    <!-- Back + Save -->
+                    <div class="uc-footer">
+                        <button class="uc-back-btn" onclick="history.back()">Back</button>
+                        <button class="uc-save-btn" onclick="saveCareer()">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+
+    <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../assets/JS/script.js"></script>
+    <script>
+    const params = new URLSearchParams(window.location.search);
+    const career = params.get('name') || 'Data Science';
+    document.title = 'TAMYEZ Admin - Update ' + career;
+
+    const DATA = {
+        'Data Science':        {courses:['Data Analysis Basics','Advanced Visualization'],   books:['Data Science Handbook','Machine Learning Mastery'],   yt:['Data Science Tutorials','Machine Learning Lectures'],   img:'careers data science.png'},
+        'Software Engineering':{courses:['Frontend Development','Backend APIs'],             books:['Clean Code','The Pragmatic Programmer'],              yt:['Web Dev Crash Course','Node.js Tutorial'],              img:'careers software.png'},
+        'Product Management':  {courses:['Product Strategy','Agile Methods'],               books:['Inspired','The Lean Startup'],                        yt:['PM Fundamentals','Agile Scrum Master'],                 img:'careers product management.png'},
+        'UX/UI Design':        {courses:['UX Fundamentals','UI Design Systems'],            books:["Don't Make Me Think",'Design of Everyday Things'],    yt:['Figma Tutorial','UX Research Methods'],                img:'careers UxUI.png'},
+        'Marketing':           {courses:['Digital Marketing','Content Strategy'],           books:['Marketing Management','Contagious'],                  yt:['SEO Masterclass','Social Media Marketing'],            img:'careersMarketing.png'},
+        'Sales':               {courses:['Sales Fundamentals','CRM Tools'],                 books:['The Sales Bible','SPIN Selling'],                     yt:['Sales Techniques','CRM Tutorial'],                     img:'careers sales.png'},
+    };
+    const d = DATA[career] || DATA['Data Science'];
+
+    document.getElementById('ucName').value = career + ' specialist';
+    document.getElementById('ucDesc').value = 'This page provides a comprehensive overview of the selected course, including its title, description, instructor, duration, and a detailed list of modules. Administrators can review all aspects of the course content and structure......';
+    document.getElementById('ucImgPreview').src = '../assets/images/' + (d.img || 'update career path.png');
+
+    function buildList(containerId, items) {
+        document.getElementById(containerId).innerHTML = items.map(item => `
+            <div class="uc-res-row">
+                <input class="uc-res-input" type="text" value="${item}">
+                <button class="uc-del-btn" onclick="this.closest('.uc-res-row').remove()" title="Delete"><i class="bi bi-trash"></i></button>
+            </div>`).join('');
+    }
+    buildList('ucCourses', d.courses);
+    buildList('ucBooks',   d.books);
+    buildList('ucYT',      d.yt);
+
+    function previewImg(input) {
+        if (input.files && input.files[0]) {
+            const r = new FileReader();
+            r.onload = e => document.getElementById('ucImgPreview').src = e.target.result;
+            r.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function saveCareer() {
+        const name = document.getElementById('ucName').value.trim();
+        if (!name) { document.getElementById('ucName').style.borderColor='#e74c3c'; document.getElementById('ucName').focus(); return; }
+        window.location.href = 'career-detail.html?name=' + encodeURIComponent(career);
+    }
+    </script>
+</body>
+</html>

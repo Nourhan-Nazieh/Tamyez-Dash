@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAMYEZ Admin - Quizzes</title>
+    <link rel="icon" href="../assets/images/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../assets/CSS/style.css">
+</head>
+<body class="adm-body">
+    <header class="adm-topnav">
+        <div class="adm-topnav-inner">
+            <a href="../index.html" class="adm-topnav-logo">
+                <img src="../assets/images/logo.png" alt="TAMYEZ">
+            </a>
+            <nav class="adm-topnav-links" style="justify-content:flex-end">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="users.html">Users</a>
+                <a href="careers.html">Careers</a>
+                <a href="roadmaps.html">Roadmaps</a>
+                <a href="quizzes.html" class="active">Quizzes</a>
+                <a href="notifications.html">Notifications</a>
+            </nav>
+            <img src="../assets/images/profile.png" class="adm-topnav-avatar" alt="Admin" onclick="window.location.href='admin-profile.html'" style="cursor:pointer">
+        </div>
+    </header>
+    <div class="adm-layout">
+        <aside class="adm-sidebar">
+            <div class="adm-sidebar-brand">TAMYEZ Admin</div>
+            <nav class="adm-sidebar-nav">
+                <a href="dashboard.html"><i class="bi bi-house-door"></i>Dashboard</a>
+                <a href="users.html"><i class="bi bi-people"></i>Users</a>
+                <a href="careers.html"><i class="bi bi-briefcase"></i>Careers</a>
+            <a href="roadmaps.html"><i class="bi bi-map"></i>Roadmaps</a>
+                <a href="quizzes.html" class="adm-nav-active"><i class="bi bi-patch-question"></i>Quizzes</a>
+                <a href="notifications.html"><i class="bi bi-bell"></i>Notifications</a>
+                <a href="settings.html"><i class="bi bi-gear"></i>Settings</a>
+            </nav>
+        <div class="adm-signout-wrap">
+            <a href="../index.html" class="adm-signout-link">
+                <i class="bi bi-box-arrow-right"></i>Sign Out
+            </a>
+        </div>
+        </aside>
+        <main class="adm-main">
+            <h1 class="adm-page-title">Quizzes Management</h1>
+            <div class="adm-table-card">
+                <div class="adm-table-header">
+                    <h3>All Quizzes</h3>
+                    <div style="display:flex;gap:8px;align-items:center">
+                        <input class="adm-search" id="qSearch" placeholder="Search quizzes..." oninput="filterQ()" style="width:200px">
+                        <button class="adm-btn-add" onclick="admShowModal('addQModal')">
+                            <i class="bi bi-plus-lg me-1"></i>Add New Quiz
+                        </button>
+                    </div>
+                </div>
+                <div style="overflow-x:auto">
+                    <table class="adm-table">
+                        <thead>
+                            <tr>
+                                <th>Quiz Title</th>
+                                <th>Details</th>
+                                <th>Questions</th>
+                                <th>Avg Score</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="qBody"></tbody>
+                    </table>
+                </div>
+                <div class="adm-pagination" id="qPg" style="justify-content:center"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add New Quiz Modal -->
+    <div class="adm-modal-overlay" id="addQModal">
+        <div class="adm-modal" style="max-width:460px;width:92%">
+            <h3>Add New Quiz</h3>
+            <label>Quiz Title</label>
+            <input type="text" id="newQTitle" placeholder="Enter quiz title">
+            <label style="margin-top:10px">Details</label>
+            <input type="text" id="newQDetails" placeholder="Quiz description">
+            <label style="margin-top:10px">Number of Questions</label>
+            <input type="number" id="newQQuestions" placeholder="e.g., 20" min="1">
+            <label style="margin-top:10px">Time Limit (minutes)</label>
+            <input type="number" id="newQTime" placeholder="e.g., 30" min="1">
+            <div class="adm-modal-btns">
+                <button class="adm-btn-cancel" onclick="admCloseModal('addQModal')">Cancel</button>
+                <button class="adm-btn-confirm" onclick="addNewQuiz()">Add Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Quiz Modal -->
+    <div class="adm-modal-overlay" id="editQModal">
+        <div class="adm-modal" style="max-width:460px;width:92%">
+            <h3>Edit Quiz</h3>
+            <label>Quiz Title</label>
+            <input type="text" id="editQTitle" placeholder="Quiz title">
+            <label style="margin-top:10px">Details</label>
+            <input type="text" id="editQDetails" placeholder="Quiz description">
+            <label style="margin-top:10px">Number of Questions</label>
+            <input type="number" id="editQQuestions" placeholder="e.g., 20" min="1">
+            <label style="margin-top:10px">Avg Score (%)</label>
+            <input type="number" id="editQScore" placeholder="e.g., 75" min="0" max="100">
+            <div class="adm-modal-btns">
+                <button class="adm-btn-cancel" onclick="admCloseModal('editQModal')">Cancel</button>
+                <button class="adm-btn-confirm" onclick="saveEdit()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Quiz Modal (red alert like users page) -->
+    <div class="adm-modal-overlay" id="delQModal">
+        <div class="adm-modal" style="border-top:4px solid #e74c3c">
+            <h3 style="color:#e74c3c"><i class="bi bi-exclamation-triangle me-2"></i>Delete Quiz</h3>
+            <p style="color:#666;font-size:13px;margin-bottom:16px">
+                Are you sure you want to delete <strong id="delQName"></strong>?<br>
+                <span style="color:#e74c3c;font-size:12px">This action cannot be undone.</span>
+            </p>
+            <div style="display:flex;flex-direction:column;gap:8px">
+                <button class="adm-btn-confirm adm-btn-danger" style="width:100%;justify-content:center" onclick="doDeleteQuiz()">
+                    <i class="bi bi-trash me-1"></i> Delete Quiz
+                </button>
+                <button class="adm-btn-cancel" style="width:100%;text-align:center" onclick="admCloseModal('delQModal')">
+                    Cancel — Keep Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../assets/JS/script.js"></script>
+    <script>
+    const PER = 5;
+    let pg = 1;
+    let editIdx = null;
+    let delIdx  = null;
+
+    let ALL = [
+        {title:'Quiz 1: Career Interests',    details:'Core logic and problem-solving focus',       questions:20, score:75},
+        {title:'Quiz 2: Aptitude Test',        details:'Data analysis and interpretation skills',    questions:25, score:80},
+        {title:'Quiz 3: Personality Assessment',details:'Behavioral traits and work style',         questions:15, score:65},
+        {title:'Quiz 4: Skills Evaluation',   details:'Digital marketing and campaigns',            questions:30, score:90},
+        {title:'Quiz 5: Knowledge Check',     details:'Financial literacy and investment',          questions:10, score:50},
+        {title:'Quiz 6: Technical Assessment',details:'Programming and system design skills',       questions:20, score:72},
+        {title:'Quiz 7: Communication Skills',details:'Verbal and written communication',           questions:15, score:85},
+        {title:'Quiz 8: Leadership Test',     details:'Team management and leadership style',       questions:18, score:68},
+        {title:'Quiz 9: Problem Solving',     details:'Analytical and critical thinking',           questions:22, score:78},
+        {title:'Quiz 10: Industry Knowledge', details:'Sector-specific knowledge assessment',       questions:25, score:60},
+        {title:'Quiz 11: Ethics & Values',    details:'Professional ethics and workplace values',   questions:12, score:88},
+        {title:'Quiz 12: Digital Literacy',   details:'Tech tools and digital workspace',           questions:16, score:74},
+    ];
+    let filtered = [...ALL];
+
+    function render() {
+        const start = (pg-1)*PER;
+        const page  = filtered.slice(start, start+PER);
+        document.getElementById('qBody').innerHTML = page.map((q, i) => {
+            const gi = start + i;
+            const scoreColor = q.score >= 80 ? '#27ae60' : q.score >= 60 ? '#0B6BA0' : '#e74c3c';
+            return `<tr>
+                <td><strong>${q.title}</strong></td>
+                <td style="color:#555;font-size:12px">${q.details}</td>
+                <td style="color:#666">${q.questions}</td>
+                <td><strong style="color:${scoreColor}">${q.score}%</strong></td>
+                <td>
+                    <a href="quiz-view.html?quiz=${encodeURIComponent(q.title)}&details=${encodeURIComponent(q.details)}&questions=${q.questions}&score=${q.score}" class="adm-act" style="text-decoration:none">View</a>
+                    <span class="adm-act" onclick="openEdit(${gi})">Update</span>
+                    <span class="adm-act adm-act-red" onclick="openDel(${gi})">Delete</span>
+                </td>
+            </tr>`;
+        }).join('');
+    }
+
+    function renderPg() {
+        const total = Math.ceil(filtered.length/PER);
+        const el = document.getElementById('qPg');
+        el.innerHTML = '';
+
+        const prev = document.createElement('div');
+        prev.className = 'adm-pg-btn';
+        prev.innerHTML = '<i class="bi bi-chevron-left"></i>';
+        prev.style.opacity = pg===1?'0.4':'1';
+        prev.onclick = ()=>{ if(pg>1){pg--;render();renderPg();} };
+        el.appendChild(prev);
+
+        for(let i=1;i<=total;i++){
+            const b=document.createElement('div');
+            b.className='adm-pg-btn'+(i===pg?' active':'');
+            b.textContent=i;
+            b.onclick=()=>{pg=i;render();renderPg();};
+            el.appendChild(b);
+        }
+
+        const next=document.createElement('div');
+        next.className='adm-pg-btn';
+        next.innerHTML='<i class="bi bi-chevron-right"></i>';
+        next.style.opacity=pg===total?'0.4':'1';
+        next.onclick=()=>{ if(pg<total){pg++;render();renderPg();} };
+        el.appendChild(next);
+    }
+
+    function filterQ() {
+        const q = document.getElementById('qSearch').value.toLowerCase();
+        filtered = ALL.filter(r => !q || r.title.toLowerCase().includes(q) || r.details.toLowerCase().includes(q));
+        pg=1; render(); renderPg();
+    }
+
+    function addNewQuiz() {
+        const title = document.getElementById('newQTitle').value.trim();
+        const details = document.getElementById('newQDetails').value.trim();
+        const questions = parseInt(document.getElementById('newQQuestions').value) || 10;
+        if (!title) { document.getElementById('newQTitle').style.borderColor='#e74c3c'; return; }
+        ALL.push({title, details: details||'New quiz', questions, score:0});
+        filtered = [...ALL];
+        admCloseModal('addQModal');
+        document.getElementById('newQTitle').value='';
+        document.getElementById('newQDetails').value='';
+        document.getElementById('newQQuestions').value='';
+        document.getElementById('newQTime').value='';
+        pg = Math.ceil(ALL.length/PER);
+        render(); renderPg();
+    }
+
+    function openEdit(gi) {
+        editIdx = gi;
+        const q = filtered[gi];
+        document.getElementById('editQTitle').value    = q.title;
+        document.getElementById('editQDetails').value  = q.details;
+        document.getElementById('editQQuestions').value= q.questions;
+        document.getElementById('editQScore').value    = q.score;
+        admShowModal('editQModal');
+    }
+
+    function saveEdit() {
+        if (editIdx===null) return;
+        const ai = ALL.indexOf(filtered[editIdx]);
+        if (ai!==-1) {
+            ALL[ai].title     = document.getElementById('editQTitle').value.trim()    || ALL[ai].title;
+            ALL[ai].details   = document.getElementById('editQDetails').value.trim()  || ALL[ai].details;
+            ALL[ai].questions = parseInt(document.getElementById('editQQuestions').value) || ALL[ai].questions;
+            ALL[ai].score     = parseInt(document.getElementById('editQScore').value)     || ALL[ai].score;
+            filtered[editIdx] = ALL[ai];
+        }
+        editIdx=null;
+        admCloseModal('editQModal');
+        render();
+    }
+
+    function openDel(gi) {
+        delIdx = gi;
+        document.getElementById('delQName').textContent = '"' + filtered[gi].title + '"';
+        admShowModal('delQModal');
+    }
+
+    function doDeleteQuiz() {
+        if (delIdx===null) return;
+        const ai = ALL.indexOf(filtered[delIdx]);
+        if (ai!==-1) ALL.splice(ai,1);
+        filtered.splice(delIdx,1);
+        delIdx=null;
+        admCloseModal('delQModal');
+        if((pg-1)*PER>=filtered.length && pg>1) pg--;
+        render(); renderPg();
+    }
+
+    render(); renderPg();
+    </script>
+</body>
+</html>
